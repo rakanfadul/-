@@ -595,7 +595,7 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-4';
+const APP_V='2026.12.18-5';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
@@ -627,7 +627,9 @@ const IC={
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
  prog:'<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>',
  guide:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
- dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+ dev1:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+ pc:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>'};
 const svg=(k,cls)=>{const x=el('span',{class:cls||'','aria-hidden':'true'});x.innerHTML=`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;return x.firstChild};
 const fx=on=>document.body.classList.toggle('fx',on);
 const scene=k=>{if(k)document.body.dataset.scene=k;else delete document.body.dataset.scene};
@@ -646,11 +648,26 @@ function burst(from){const o=el('div',{id:'burst'}),lg=el('div',{class:'logo'});
     o.animate([{clipPath:`circle(${R}px at ${tx}px ${ty}px)`},{clipPath:`circle(0px at ${tx}px ${ty}px)`}],{duration:750,delay:150,easing:E,fill:'forwards'}).onfinish=()=>o.remove()},1350)}
 const aim=e=>requestAnimationFrame(()=>{const r=e?.getBoundingClientRect(),p=document.querySelector('#bgfx .rip');if(r&&p&&r.height)p.style.top=(r.top+r.height/2)+'px'});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function showInstall(){view='install';fx(true);scene('');$('mini').hidden=true;const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;
-  const st=(n,t,ic)=>el('li',{},el('span',{class:'k'},n),el('span',{},t),ic&&svg(ic));
-  const box=el('section',{class:'wel'},lg,el('h1',{},'خلّ سماع على شاشتك'),el('p',{class:'soft'},'يصير مثل التطبيق: أيقونة على الشاشة الرئيسية، ويفتح على الشاشة كلها.'),
-    el('ol',{class:'inst'},st(1,'افتح هذي الصفحة في سفاري.',null),st(2,'اضغط زر المشاركة تحت الشاشة.','send'),st(3,'اختر «إضافة إلى الشاشة الرئيسية».','home'),st(4,'اضغط «إضافة»، وافتح سماع من الأيقونة.',null)),
-    btn('سويتها، كمّل',()=>{LS.set('inst','1');showWelcome()},'main'),btn('أكمل من المتصفح',()=>{LS.set('inst','1');showWelcome()},'',{style:'background:none;color:var(--soft)'}));
+// زر التثبيت المباشر في كروم وإيدج (أندرويد والكمبيوتر)
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(view==='install')showInstall(instDev)});
+const guessDev=()=>{const u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'apple';if(/Android/.test(u))return'android';return'pc'};
+let instDev=null;
+const INST={
+ apple:['آيفون أو آيباد',[['افتح هذي الصفحة في سفاري.'],['اضغط زر المشاركة تحت الشاشة (فوق في الآيباد).','send'],['انزل واختر «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «إضافة»، وافتح سماع من أيقونته.']]],
+ android:['أندرويد',[['افتح هذي الصفحة في كروم.'],['اضغط زر القائمة ⋮ فوق.','dots'],['اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «تثبيت»، وافتح سماع من أيقونته.']]],
+ pc:['كمبيوتر',[['افتح هذي الصفحة في كروم أو إيدج.'],['في شريط العنوان اضغط أيقونة التثبيت (شاشة عليها سهم). أو من القائمة ⋮ اختر «تثبيت سماع».','send'],['اضغط «تثبيت»، ويطلع لك سماع في نافذة لحاله.','home']],'في الماك على سفاري: من قائمة «ملف» اختر «إضافة إلى Dock».']};
+function showInstall(dev,back){view='install';instDev=dev||null;fx(true);scene('');$('mini').hidden=true;const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;
+  const next=()=>{LS.set('inst','1');back?back():showWelcome()};let box;
+  if(!dev){const g=guessDev(),pick=(k,ic,t,sub)=>btn([svg(ic),el('div',{},el('b',{},t),el('span',{},sub))],()=>showInstall(k,back),k===g?'main':'');
+    box=el('section',{class:'wel'},lg,el('h1',{},'خلّ سماع على جهازك'),el('p',{class:'soft'},'يصير مثل التطبيق: أيقونة على الشاشة، ويفتح لحاله بدون شريط المتصفح. وش جهازك؟'),
+      el('div',{class:'choice'},pick('apple','dev1','آبل','آيفون أو آيباد'),pick('android','dev1','أندرويد','جوال أو تابلت'),pick('pc','pc','كمبيوتر','ويندوز أو ماك')),
+      btn(back?'رجوع':'أكمل من المتصفح',next,'',{style:'background:none;color:var(--soft)'}))}
+  else{const [t,steps,note]=INST[dev],st=(n,[x,ic])=>el('li',{},el('span',{class:'k'},n),el('span',{},x),ic&&svg(ic));
+    box=el('section',{class:'wel'},lg,el('h1',{},'التثبيت على '+t),
+      instEv&&dev!=='apple'?btn('ثبّته الحين',async()=>{instEv.prompt();const r=await instEv.userChoice.catch(()=>null);instEv=null;if(r?.outcome==='accepted')next();else showInstall(dev,back)},'main'):null,
+      instEv&&dev!=='apple'?el('p',{class:'soft'},'أو سوّها بنفسك:'):null,
+      el('ol',{class:'inst'},steps.map((x,i)=>st(i+1,x))),note?el('p',{class:'soft'},note):null,
+      btn(back?'تم':'سويتها، كمّل',next,instEv&&dev!=='apple'?'':'main'),btn('جهاز ثاني',()=>showInstall(null,back),'',{style:'background:none;color:var(--soft)'}))}
   app.replaceChildren(box);enter(box,'back');aim(lg)}
 function showWelcome(){view='welcome';fx(true);scene('');$('mini').hidden=true;
   const inp=el('input',{type:'text',id:'nm',autocomplete:'name',placeholder:'اكتب اسمك','aria-label':'اسمك',value:LS.get('name')||''});
@@ -688,7 +705,7 @@ function showSettings(){const d=$('dlg'),slot=el('div');
     slot.replaceChildren(el('div',{class:'r'},inp,btn('احفظ',ok)));inp.focus()};
   row();
   d.replaceChildren(el('h2',{},'الإعدادات'),el('div',{class:'set'},slot,
-    btn('الألوان',()=>{d.close();pickPal()}),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',()=>{d.close();shareFlow()}),
+    btn('الألوان',()=>{d.close();pickPal()}),btn('ثبّت سماع على جهازك',()=>{d.close();showInstall(null,()=>showLib('back'))}),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',()=>{d.close();shareFlow()}),
     btn('تحقق من التحديث',()=>checkUpdate(true)),el('p',{class:'soft',style:'text-align:center;margin:0'},'النسخة '+APP_V),btn('إغلاق',()=>d.close(),'main')));
   d.onclose=null;d.showModal();d.querySelector('h2').setAttribute('tabindex','-1');d.querySelector('h2').focus()}
 /* مشاركة التقدم خطوة خطوة */
