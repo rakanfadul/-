@@ -646,6 +646,7 @@ async function addReady(){for(const r of await presets()){try{
 const setBusy=t=>{busy=t;if(view==='lib')showLib();else if(view==='matns')showMatns();else if(view==='shelf'&&shelfNow)showShelf(shelfNow)};
 
 /* ---------- المتون المقسمة أقسام (مثل الأحاديث): كل قسم ملف صوت لحاله، ينزل أول ما ينفتح ---------- */
+const SOON_TOP=[['مختصر الأذكار والآداب','متون طالب العلم، تحقيق الشيخ عبد المحسن القاسم']];
 const SOON={'متون طالب العلم – المستوى الأول':['الأصول الثلاثة','القواعد الأربع','نواقض الإسلام']};
 const isSec=g=>(g.cs||[g.c])[0].sec!=null;
 const secNums=g=>[...new Set(g.cs.map(c=>c.sec))].sort((a,b)=>a-b);
@@ -730,7 +731,7 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-13';
+const APP_V='2026.12.18-14';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
@@ -933,7 +934,7 @@ function showMatns(){clip=null;view='matns';fx(true);const sh={};
   const items=rows().flatMap(r=>{const s=r.group&&r.cs[0].shelf;if(s){if(sh[s])return[];sh[s]=1;return[shelfRow(s,rows().filter(x=>x.group&&x.cs[0].shelf===s))]}return[r.group?groupRow(r):el('li',{},btn([el('b',{},r.c.title),el('span',{class:'soft num'},`${fmt(r.c.dur)}، عدد ${U(r.c).thepl} ${r.c.parts.length}`)],()=>openClip(r.c),'go'))]});
   const box=el('section',{class:'mat'},el('div',{class:'hd'},el('h1',{},'المتون'),homeBtn()),
     busy||!lib.length?el('p',{class:'status',role:'status'},busy||'أجهز الجزرية... أول مرة تنزل التسجيلات، حوالي 20 ميجا.'):null,
-    items.length?el('ul',{class:'list'+(app.dataset.v!=='matns'?' stagger':'')},items):null,
+    items.length?el('ul',{class:'list'+(app.dataset.v!=='matns'?' stagger':'')},items,SOON_TOP.filter(([t])=>!lib.some(c=>c.group===t)).map(([t,d])=>el('li',{class:'soon'},el('div',{},el('b',{},t),el('span',{class:'soft'},'قريبًا إن شاء الله'))))):null,
     el('p',{class:'tip'},'الجزرية للإمام ابن الجزري، بصوت الشيخ أيمن سويد والشيخ سعد الغامدي. الشرح من «اللآلئ الذهبية في شرح المقدمة الجزرية» لمحمد رفيق الشوبكي.'));
   mount(box);mini()}
 function showProg(){clip=null;view='prog';fx(true);
