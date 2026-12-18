@@ -257,6 +257,16 @@ li.grp .go,li.grp .go .soft{color:inherit!important}
 @media (prefers-color-scheme:dark){:root[data-pal=mono]:not([data-theme=light]){--coral:#f4f5f6;--coral2:#d9dcdf;--oncoral:#0d0e10;--glow:255 255 255}}
 :root[data-pal=mono][data-theme=dark]{--coral:#f4f5f6;--coral2:#d9dcdf;--oncoral:#0d0e10;--glow:255 255 255}
 :root[data-pal=mono] .play,:root[data-pal=mono] #mini,:root[data-pal=mono] #zoom,:root[data-pal=mono] #burst{--coral:#f4f5f6;--coral2:#d9dcdf;--oncoral:#0d0e10;--glow:255 255 255}
+
+.gradep{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:rise .4s cubic-bezier(.2,.9,.3,1.2)}.gradep button{min-height:84px;font-size:24px;font-weight:700;color:#fff!important}
+.gok{background:#2fa07a!important}.gbad{background:#d9453d!important}
+.carb{display:flex;align-items:center;justify-content:center;gap:8px;background:rgb(255 255 255/.1)!important}.carb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.play.car .plogo,.play.car #read,.play.car #shall,.play.car .more,.play.car #loop,.play.car .head b{display:none!important}
+.play.car #kind{font-size:clamp(54px,16vw,84px)}.play.car #what{font-size:34px;font-weight:700}
+.keys.car{grid-template-columns:1fr 1.25fr 1fr}.keys.car button{min-height:28vh;font-size:26px;border-radius:24px}.play.car .gradep button{min-height:22vh;font-size:32px}
+.revc{display:flex;gap:14px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border-radius:22px;text-align:start;background:linear-gradient(120deg,var(--d1),var(--d3))!important;color:#fff!important;border:0}
+.revc .pi{width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center;flex:none}.revc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.revc b{display:block;font-size:19px}.revc span{font-size:14px;opacity:.85}
+.revn{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px;color:var(--soft);font-size:15px}.revn button{white-space:nowrap;flex:none;min-height:40px;padding:6px 12px;font-size:14px;display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line)}.revn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
 [hidden]{display:none!important}
 dialog{border:0;border-radius:20px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 20 26/.6)}dialog h2{margin-top:0}
@@ -503,6 +513,7 @@ function planBlob(p,pcm){
     if(s.k==='l'){let i=0;while(i<s.it.length){let j=i;while(j+1<s.it.length&&p.parts[s.it[j+1]].s===p.parts[s.it[j]].e)j++;
         const a=smp(p.parts[s.it[i]].s),b=Math.min(total,smp(p.parts[s.it[j]].e));out.push(pcm.slice(a*2,b*2));n+=b-a;i=j+1}
       if(end>n)quiet(end-n)}
+    else if(s.k==='q'){out.push(CHIME);n+=CHIME.length;quiet(Math.max(0,end-n))}
     else if(p.o.chime){out.push(CHIME);n+=CHIME.length;quiet(Math.max(0,end-n-CHIME.length));out.push(CHIME);n+=CHIME.length}
     else quiet(Math.max(0,end-n));
   }
@@ -644,7 +655,7 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-9';
+const APP_V='2026.12.18-10';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
@@ -682,6 +693,9 @@ const IC={
  progA:'<circle cx="12" cy="12" r="9" opacity=".3"/><circle class="pa" cx="12" cy="12" r="9" pathLength="100" transform="rotate(-90 12 12)"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
  guideA:'<circle cx="12" cy="12" r="9"/><path class="nd" d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  play:'<path d="M7 4.5v15l12-7.5z"/>',
+ car:'<path d="M5 17h14M5 17v2M19 17v2M3.5 12l2-5.2A2 2 0 0 1 7.4 5.5h9.2a2 2 0 0 1 1.9 1.3l2 5.2M3 12h18v5H3z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v3l2 1"/>',
+ rev:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
  dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>'};
 const svg=(k,cls)=>{const x=el('span',{'aria-hidden':'true'});x.innerHTML=`<svg viewBox="0 0 24 24" class="i-${k} ${cls||''}">${IC[k]}</svg>`;return x.firstChild};
 const fx=on=>document.body.classList.toggle('fx',on);
@@ -786,6 +800,11 @@ function pickPal(){const d=$('dlg'),cur=document.documentElement.dataset.pal||''
 try{const p=localStorage.getItem('pal');setPal(p===null?'mono':p)}catch(e){setPal('mono')}
 const TIPS=['اسمع البيت/الجزء كذا مرة قبل ما ترده، الأذن تحفظ قبل اللسان.','راجع اللي حفظته أمس قبل ما تبدأ بجديد.','الربط بين الأبيات/الأجزاء يثبّت الحفظ أكثر من تكرار كل واحد لحاله.','اسمع وانت ماشي أو في السيارة، والجوال مقفول.','الزم قارئ واحد في البداية عشان ما تختلط عليك النغمات.','الشي اللي يصعب عليك علّمه صعب، وخصص له جلسة.','قليل دايم أحسن من كثير منقطع.'];
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg>';
+function revCard(){const gs=rows().filter(r=>(r.cs||[r.c])[0].parts.some(p=>p.sr));if(!gs.length)return null;
+  const due=gs.map(g=>[g,dueAll(reviewClip(g)).length]).filter(x=>x[1]),cal=btn([svg('cal'),LS.get('ics')?'التذكير: '+LS.get('ics'):'ذكّرني كل يوم'],remindCal);
+  if(!due.length){const nd=Math.min(...gs.map(g=>nextDue(reviewClip(g))??999));return el('div',{class:'revn'},el('span',{},'✓ ما عليك مراجعة اليوم'+(nd<999?'، الجاية '+dayWord(nd):'')),cal)}
+  const [g,n]=due[0],u=U(reviewClip(g)),k=Math.min(n,DAILY);
+  return el('div',{},btn([el('span',{class:'pi'},svg('rev')),el('div',{},el('b',{},'مراجعة اليوم: '+(k===1?u.one+' واحد':k===2?(u.one==='بيت'?'بيتين':'جزأين'):k+' '+(k>10?u.one:u.pl))),el('span',{},(g.group||g.c.title)+(n>DAILY?`، والباقي ${n-DAILY} بكرة`:'')+'، ابدأ الحين'))],()=>startReview(g),'revc'),el('div',{class:'revn'},el('span',{},''),cal))}
 function showLib(how){
   clip=null;view='lib';fx(true);if(how==='burst')navDir='none';
   const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;const f=firstName(),gs=rows(),orn=el('div',{class:'orn','aria-hidden':'true'});orn.innerHTML=STAR;
@@ -797,6 +816,7 @@ function showLib(how){
     el('div',{class:'hero'},lg,el('h1',{},'سماع'),orn,el('p',{},f?`هلا يا ${f}، وش نحفظ اليوم؟`:'وش نحفظ اليوم؟')),
     busy?el('p',{class:'status',role:'status'},busy):null,
     el('div',{class:'tiles'+(fresh?' stagger':'')},mt,tile('progA','تقدمي',()=>showProg()),tile('guideA','الدليل',()=>showTour()),tile('gear','الإعدادات',()=>showSettings())),
+    revCard(),
     lc?btn([el('span',{class:'pi'},svg('play')),el('div',{},el('b',{},'كمّل من وين وقفت'),el('span',{},`${lc.group||lc.title}${lc.reciter?'، '+lc.reciter:''}، ${U(lc).thepl} ${last.a+1} إلى ${last.b+1}`))],()=>{openClip(lc);showSetup(last.a,last.b)},'cont'):null,
     !db&&lib.length?el('p',{class:'soft',style:'text-align:center;margin-top:12px'},'المتصفح ما يسمح بالحفظ الحين، فتقدمك يروح إذا سكّرت الصفحة.'):null,
     el('p',{class:'tip'},'✦ '+TIPS[Math.floor(Math.random()*TIPS.length)]));
@@ -811,7 +831,7 @@ function showMatns(){clip=null;view='matns';fx(true);
     el('p',{class:'tip'},'الجزرية للإمام ابن الجزري، بصوت الشيخ أيمن سويد والشيخ سعد الغامدي. الشرح من «اللآلئ الذهبية في شرح المقدمة الجزرية» لمحمد رفيق الشوبكي.'));
   mount(box);mini()}
 function showProg(){clip=null;view='prog';fx(true);
-  const cards=rows().map(r=>{const cs=r.cs||[r.c],[k,n]=doneOf(cs),u=U(cs[0]);return el('div',{class:'pcard'},ring(k,n,96),el('div',{},el('b',{},r.group||r.c.title),el('p',{class:'soft',style:'margin:0'},k===n&&n?'ما شاء الله'+ya()+'، حفظته كله':`حفظت ${k} من ${n} ${n>10?u.one:u.pl}`)))});
+  const cards=rows().map(r=>{const cs=r.cs||[r.c],[k,n]=doneOf(cs),u=U(cs[0]);return el('div',{class:'pcard'},ring(k,n,96),el('div',{},el('b',{},r.group||r.c.title),el('p',{class:'soft',style:'margin:0'},k===n&&n?'ما شاء الله'+ya()+'، حفظته كله':`حفظت ${k} من ${n} ${n>10?u.one:u.pl}`),(()=>{const rc=reviewClip(r),d=dueAll(rc).length,nd=nextDue(rc);return d?el('p',{class:'soft',style:'margin:0'},`عليك مراجعة ${d} اليوم`):nd!=null?el('p',{class:'soft',style:'margin:0'},'المراجعة الجاية '+dayWord(nd)):null})()))});
   const box=el('section',{class:'mat'},el('div',{class:'hd'},el('h1',{},'تقدمي'),homeBtn()),
     el('div',{class:'pg2 stagger'},...cards),btn([svg('devs'),'تبغى تشارك تقدمك مع جهاز ثاني؟'],shareFlow,'ghost'));
   mount(box);mini()}
@@ -825,7 +845,7 @@ function showSettings(){clip=null;view='settings';fx(true);const slot=el('div'),
     el('div',{class:'set'},slot,
       el('h2',{},'الألوان'),el('div',{class:'pals'},PALS.map(([k,t,a,b])=>btn([el('i',{style:`background:linear-gradient(135deg,${a} 50%,${b} 50%)`}),t],()=>{setPal(k);showSettings()},'pal'+(k===cur?' on':''),{'aria-pressed':k===cur}))),
       el('h2',{},'أشياء ثانية'),
-      btn('ثبّت سماع على جهازك',()=>showInstall(null,back(()=>showSettings()))),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',shareFlow),
+      btn(LS.get('ics')?'التذكير اليومي: '+LS.get('ics'):'ذكّرني كل يوم بالمراجعة',remindCal),btn('ثبّت سماع على جهازك',()=>showInstall(null,back(()=>showSettings()))),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',shareFlow),
       btn('تحقق من التحديث',()=>checkUpdate(true)),el('p',{class:'soft',style:'text-align:center;margin:0'},'النسخة '+APP_V)));
   mount(box);mini()}
 async function del(c){
@@ -842,7 +862,7 @@ async function openClip(c){
 }
 /* المحفوظ: البيت المحفوظ يُعلَّم في كل تسجيلات نفس المتن */
 const sib=c=>c.group?lib.filter(x=>x.group===c.group&&x.parts.length===c.parts.length):[c];
-function setDone(c,i,v){for(const x of sib(c)){x.parts[i].done=v;save(x)}}
+function setDone(c,i,v){for(const x of sib(c)){x.parts[i].done=v;save(x)}if(v){if(!c.parts[i].sr)srOn(c,i)}else srOff(c,i)}
 const doneOf=cs=>{const n=cs[0].parts.length;let k=0;for(let i=0;i<n;i++)if(cs.some(c=>c.parts[i]?.done))k++;return[k,n]};
 function ring(k,n,size,label){const r=size/2-7,C=2*Math.PI*r,f=n?k/n:0,w=el('div',{class:'ring',style:`width:${size}px;height:${size}px`,role:'img','aria-label':`حفظت ${k} من ${n}`});
   w.innerHTML=`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="rb"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="rf" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="--to:${C*(1-f)}"/></svg>`;
@@ -905,6 +925,49 @@ function shBox(){const open=LS.get('shOpen')==='1',w=el('div',{class:'shwrap'+(o
     clearTimeout(w._t);w._t=setTimeout(()=>{if(o)w.style.height=''},560)};
   const t=btn([svg('book'),el('span',{id:'shlab'},open?'أخفِ الشرح':'اعرض الشرح'),el('span',{class:'chev','aria-hidden':'true'},'▾')],()=>{const o=!w.classList.contains('open');slide(o);t.setAttribute('aria-expanded',o);$('shlab').textContent=o?'أخفِ الشرح':'اعرض الشرح';LS.set('shOpen',o?'1':'0')},'shtog',{'aria-expanded':open,'aria-controls':'shwrap'});
   return el('div',{id:'shall',hidden:true,style:'display:grid;gap:10px'},t,w)}
+/* ---------- المراجعة المتباعدة ---------- */
+// كل بيت محفوظ له موعد مراجعة. عرفته: يتأخر الموعد. غلطت: يرجع لبكرة ويتعلم صعب
+const INTV=[1,3,7,14,30,60],DAILY=20;
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function srOn(c,i){const sr={lvl:0,due:today()+1};for(const x of sib(c)){x.parts[i].sr={...sr};save(x)}}
+function srOff(c,i){for(const x of sib(c)){delete x.parts[i].sr;save(x)}}
+function gradeSR(c,i,ok){const p=c.parts[i],lv=ok?Math.min((p.sr?.lvl??-1)+1,INTV.length-1):0,sr={lvl:lv,due:today()+(ok?INTV[lv]:1),last:today()};
+  for(const x of sib(c)){x.parts[i].sr={...sr};if(!ok)x.parts[i].hard=true;save(x)}
+  try{const l=JSON.parse(LS.get('revlog')||'{}');l[today()]=(l[today()]||0)+1;LS.set('revlog',JSON.stringify(l))}catch(e){}}
+const dueAll=c=>c.parts.map((p,i)=>[p,i]).filter(([p])=>p.sr&&p.sr.due<=today()).sort((a,b)=>a[0].sr.due-b[0].sr.due||a[1]-b[1]).map(([,i])=>i);
+const nextDue=c=>{let m=Infinity;for(const p of c.parts)if(p.sr&&p.sr.due>today())m=Math.min(m,p.sr.due);return m===Infinity?null:m-today()};
+const reviewClip=g=>(g.cs||[g.c]).find(c=>c.fav)||(g.cs||[g.c])[0];
+const dayWord=n=>n===1?'بكرة':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يوم`;
+function makeReviewPlan(c,items){const parts=[],nums=[],st=[];let t=0;
+  items.forEach((i,k)=>{const p=c.parts[i];let ce=p.w&&p.w.length>2?p.w[2]-.04:p.s+1.6;ce=Math.max(p.s+.5,Math.min(p.e,ce));
+    const ci=parts.length;parts.push({s:p.s,e:ce,ref:p},{...p,ref:p});nums.push(i+1,i+1);const full=p.e-p.s;
+    st.push({k:'l',it:[ci],rv:k,ph:'cue',r:1,n:1,s:t,e:t+=ce-p.s});
+    st.push({k:'r',it:[ci],rv:k,ph:'say',r:1,n:1,s:t,e:t+=full*1.1+2*CH});
+    st.push({k:'l',it:[ci+1],rv:k,ph:'check',r:1,n:1,s:t,e:t+=full});
+    st.push({k:'q',it:[ci+1],rv:k,ph:'grade',r:1,n:1,s:t,e:t+=5})});
+  return{parts,nums,o:{...c.o,chime:true,gap:1},st,dur:t}}
+async function startReview(g){const c=reviewClip(g),items=dueAll(c).slice(0,DAILY);if(!items.length)return;
+  clip=c;pcm=null;try{pcm=await getPcm(c.id)}catch(e){}if(!pcm)return notice('الصوت ما جهز بعد. انتظر ثانية وحاول.');
+  endSession(true);pv.pause();const plan=makeReviewPlan(c,items);
+  ses={clip:c,plan,lap:1,ov:false,solo:false,review:{items,res:[]},wait:null,url:URL.createObjectURL(planBlob(plan,pcm)),done:false};idx=0;seeking=false;openNote=false;wantRate=c.o.speed;
+  au.src=ses.url;au.defaultPlaybackRate=wantRate;resume();showPlay()}
+function grade(ok){if(!ses?.review||ses.wait==null)return;const k=ses.wait,i=ses.review.items[k];gradeSR(ses.clip,i,ok);ses.review.res[k]=ok;ses.wait=null;
+  const j=ses.plan.st.findIndex(s=>s.rv===k+1);if(j>=0){seek(ses.plan.st[j].s);resume()}else{au.pause();ses.done=true;tick(ses.plan.dur)}}
+/* وضع السيارة: أزرار كبيرة، والشاشة تبقى صاحية */
+let carMode=LS.get('car')==='1',wake=null;
+async function keepAwake(on){try{if(on&&!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}else if(!on&&wake){await wake.release();wake=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&carMode&&view==='play')keepAwake(true)});
+/* تذكير يومي في التقويم */
+function remindCal(){const d=$('dlg'),t=el('input',{type:'time',id:'rt',value:LS.get('ics')||'06:30',class:'numin',style:'font-size:22px;text-align:center'});
+  const add=()=>{const[h,m]=(t.value||'06:30').split(':'),z=n=>String(n).padStart(2,'0'),now=new Date(),st=new Date();st.setDate(st.getDate()+(st.getHours()*60+st.getMinutes()>=(+h*60+ +m)?1:0));
+    const ds=`${st.getFullYear()}${z(st.getMonth()+1)}${z(st.getDate())}T${z(h)}${z(m)}00`,stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    const url=location.href.split('#')[0].split('?')[0];
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sama//ar','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:sama-daily-'+Date.now()+'@sama','DTSTAMP:'+stamp,'DTSTART:'+ds,'DURATION:PT15M','RRULE:FREQ=DAILY','SUMMARY:سماع: مراجعة اليوم','DESCRIPTION:افتح سماع وراجع حفظك. '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:وقت مراجعة سماع','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    LS.set('ics',t.value);const f=new File([ics],'sama-reminder.ics',{type:'text/calendar'}),u=URL.createObjectURL(f),a=el('a',{href:u,download:'sama-reminder.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
+    d.replaceChildren(el('h2',{},'خلاص تقريبًا'),el('ol',{class:'steps'},el('li',{},'يطلع لك «إضافة إلى التقويم» أو ملف اسمه sama-reminder.'),el('li',{},'اضغط «إضافة الكل» أو افتح الملف واختر التقويم.'),el('li',{},'كل يوم الساعة '+t.value+' يجيك تنبيه.')),
+      el('p',{class:'soft'},'لو ما طلع شي، افتح سماع من سفاري نفسه وجرّب مرة ثانية.'),btn('تم',()=>d.close(),'main'))};
+  d.replaceChildren(el('h2',{},'ذكّرني كل يوم'),el('p',{class:'soft'},'نضيف موعد يومي في تقويم جوالك، وينبهك وقت المراجعة. تقدر تغيّره أو تحذفه من التقويم أي وقت.'),
+    el('label',{for:'rt'},'الساعة كم؟'),t,el('div',{class:'row',style:'margin-top:16px'},btn('أضفه للتقويم',add,'main'),btn('إلغاء',()=>d.close())));d.onclose=null;d.showModal()}
 /* ---------- المشغل ---------- */
 let ses=null,idx=0,seeking=false,openNote=false,wantRate=1;
 function startSession(c,list,ov){LS.set('last',JSON.stringify({id:c.id,a:list[0],b:list.at(-1)}));
@@ -935,16 +998,17 @@ const prevPart=()=>{if(!ses)return;const st=ses.plan.st,it=st[idx].it,cur=Math.m
 const isLoop=s=>ses.ov??!!s.inf;
 const loopBack=it=>{const st=ses.plan.st,j=first(it);for(let k=Math.max(j,0);k<=idx;k++)heard(k);ses.lap++;seek(st[j].s,true)};
 const next=()=>nextOf(s=>s.k==='l'),nextGroup=()=>{const it=ses?.plan.st[idx].it;nextOf(s=>s.it!==it)};
-function heard(i){const s=ses.plan.st[i];if(s.k!=='l')return;s.it.forEach(k=>ses.plan.parts[k].ref.heard++);save(ses.clip)}
+function heard(i){const s=ses.plan.st[i];if(s.k!=='l'||s.ph==='cue')return;s.it.forEach(k=>ses.plan.parts[k].ref.heard++);save(ses.clip)}
 au.ontimeupdate=()=>{if(!ses||seeking||ses.done)return;const i=stepAt(au.currentTime);
   const cur=ses.plan.st[idx];if(i>idx&&isLoop(cur)&&ses.plan.st[i].it!==cur.it)return loopBack(cur.it);
+  if(ses.review&&i!==idx){const ns=ses.plan.st[i];if(ns.k==='q'){ses.wait=ns.rv;if(!carMode&&!document.hidden)au.pause()}else if(cur.k==='q')ses.wait=null}
   if(i!==idx){if(i>idx)for(let k=idx;k<i;k++)heard(k);idx=i;media()}tick(au.currentTime)};
-au.onended=()=>{if(!ses||ses.done)return;const cur=ses.plan.st[idx];if(isLoop(cur)){loopBack(cur.it);au.play().catch(()=>{});return}heard(idx);ses.done=true;tick(ses.plan.dur)};
+au.onended=()=>{if(!ses||ses.done)return;if(ses.review&&ses.wait!=null){au.pause();tick(au.currentTime);return}const cur=ses.plan.st[idx];if(isLoop(cur)){loopBack(cur.it);au.play().catch(()=>{});return}heard(idx);ses.done=true;tick(ses.plan.dur)};
 au.onplay=au.onpause=()=>{tick(au.currentTime);media()};
 function media(){
   const m=navigator.mediaSession;if(!m||!ses)return;const s=ses.plan.st[idx];
-  try{m.metadata=new MediaMetadata({title:(s.k==='l'?'اسمع: ':'ردد: ')+planLabel(ses.plan,s),artist:roundTxt(s),album:ses.clip.title});m.playbackState=au.paused?'paused':'playing'}catch(e){}
-  for(const [n,f] of [['play',resume],['pause',()=>au.pause()],['nexttrack',next],['previoustrack',prevPart]])try{m.setActionHandler(n,f)}catch(e){}
+  try{m.metadata=new MediaMetadata({title:(ses.review?({cue:'البداية: ',say:'كمّل: ',check:'تأكد: ',grade:'عرفته؟ التالي=نعم، السابق=لا: '}[s.ph]):s.k==='l'?'اسمع: ':'ردد: ')+planLabel(ses.plan,s),artist:roundTxt(s),album:ses.clip.title});m.playbackState=au.paused?'paused':'playing'}catch(e){}
+  for(const [n,f] of [['play',resume],['pause',()=>au.pause()],['nexttrack',()=>ses?.wait!=null?grade(true):next()],['previoustrack',()=>ses?.wait!=null?grade(false):ses?.review?again():prevPart()]])try{m.setActionHandler(n,f)}catch(e){}
 }
 const roundTxt=s=>s.inf&&isLoop(s)?'تكرار مستمر، المرة '+ses.lap:isLoop(s)?`المرة ${s.r} من ${s.n}، الدورة ${ses.lap}`:`المرة ${s.r} من ${s.n}`;
 function mini(){const on=ses&&view!=='play';$('mini').hidden=!on;if(on){$('mopen').textContent=planLabel(ses.plan,ses.plan.st[idx])+'، '+ses.clip.title;$('mpp').textContent=au.paused?'شغّل':'أوقف'}}
@@ -965,11 +1029,14 @@ function tick(t){
   mini();if(view!=='play'||!ses)return;
   const p=ses.plan,s=p.st[idx],d=ses.done;
   const pl=document.querySelector('.play');if(pl){pl.classList.toggle('rec',s.k==='r'&&!d);pl.classList.toggle('on',!au.paused&&!d)}
-  $('kind').textContent=d?'أحسنت'+ya():s.k==='l'?'اسمع':'دورك'+ya();$('kind').className=s.k==='r'&&!d?'r':'';
-  $('what').textContent=planLabel(p,s);$('round').textContent=roundTxt(s);
+  const rv=ses.review;
+  $('kind').textContent=d?'أحسنت'+ya():rv?{cue:'اسمع البداية',say:'كمّل'+ya(),check:'تأكد',grade:'عرفته؟'}[s.ph]:s.k==='l'?'اسمع':'دورك'+ya();$('kind').className=(s.k==='r'||s.k==='q')&&!d?'r':'';
+  {const g=$('grade');if(g)g.hidden=!(rv&&ses.wait!=null)}
+  if(rv&&d){const ok=rv.res.filter(x=>x===true).length,bad=rv.res.filter(x=>x===false).length;$('what').textContent=`راجعت ${ok+bad}`;$('round').textContent=`عرفت ${ok}`+(bad?`، وغلطت في ${bad} وبترجع لك بكرة`:'');}
+  else{$('what').textContent=planLabel(p,s);$('round').textContent=rv?`${s.rv+1} من ${rv.items.length}`:roundTxt(s)}
   setFill(t,d);
   {const lp=$('loop');if(lp)lp.setAttribute('aria-pressed',!d&&isLoop(s))}
-  $('left').textContent=isLoop(s)&&!d?'يتكرر لين تطفي ∞':'باقي من الجلسة '+fmt((p.dur-t)/wantRate);$('pp').textContent=au.paused?'شغّل':'أوقف';
+  $('left').textContent=rv?(d?'':s.ph==='grade'?(carMode||document.hidden?'التالي = عرفته، السابق = غلطت':'اختر تحت'):'باقي '+(rv.items.length-s.rv)+' للمراجعة'):isLoop(s)&&!d?'يتكرر لين تطفي ∞':'باقي من الجلسة '+fmt((p.dur-t)/wantRate);$('pp').textContent=au.paused?'شغّل':'أوقف';
   if(shown!==s.it){shown=s.it;lit=null;reading()}
   glow();
 }
@@ -990,14 +1057,17 @@ function reading(){
 }
 function showPlay(){
   view='play';fx(false);shown=null;const sp=pickOne(SPEEDS,wantRate,v=>{wantRate=+v;au.playbackRate=au.defaultPlaybackRate=wantRate;tick(au.currentTime)});sp.setAttribute('aria-label','السرعة');sp.id='pspeed';
-  mount(el('section',{class:'play'},el('div',{class:'in',style:'max-width:620px'},
+  keepAwake(carMode);mount(el('section',{class:'play'+(carMode?' car':'')},el('div',{class:'in',style:'max-width:620px'},
     el('div',{class:'head'},btn('رجوع',back(()=>{clip===ses?.clip?showClip():ses?openClip(ses.clip):showLib()})),el('b',{},ses.clip.title),btn('إنهاء',back(()=>{const c=ses.clip;endSession();clip===c?showClip():openClip(c)}))),
     (()=>{const x=el('div',{class:'plogo logo','aria-hidden':'true'});x.innerHTML=LOGO;return x})(),el('div',{id:'kind'}),el('div',{id:'what'}),el('div',{id:'round'}),el('div',{id:'read'}),el('p',{id:'err',role:'alert',hidden:true,style:'background:#fff;color:#8c1d18;border-radius:14px;padding:12px;margin:0'}),
     el('div',{class:'bar'},el('i',{id:'fill'})),el('div',{id:'left',class:'num'}),
-    btn([svg('inf'),'تكرار بلا نهاية'],()=>{const s=ses.plan.st[idx];ses.ov=!isLoop(s);ses.lap=1;tick(au.currentTime);media()},'loop',{id:'loop','aria-pressed':false}),
+    el('div',{id:'grade',class:'gradep',hidden:true},btn('✓ عرفته',()=>grade(true),'gok'),btn('✗ غلطت',()=>grade(false),'gbad')),
+    ses.review?null:btn([svg('inf'),'تكرار بلا نهاية'],()=>{const s=ses.plan.st[idx];ses.ov=!isLoop(s);ses.lap=1;tick(au.currentTime);media()},'loop',{id:'loop','aria-pressed':false}),
+    carMode?el('div',{class:'keys car'},btn('السابق',()=>ses.review?again():prevPart()),btn('أوقف',toggle,'',{id:'pp'}),btn('التالي',next)):
     ses.solo?el('div',{class:'keys solo'},btn('أوقف',toggle,'',{id:'pp'})):el('div',{class:'keys'},btn('أعد',again),btn('أوقف',toggle,'',{id:'pp'}),btn('التالي',next)),
+    btn([svg('car'),carMode?'اطلع من وضع السيارة':'وضع السيارة'],()=>{carMode=!carMode;LS.set('car',carMode?'1':'0');keepAwake(carMode);showPlay()},'carb'),
     shBox(),
-    el('div',{class:'more'},ses.solo?null:btn(U(ses.clip).the+' السابق',prevPart),ses.solo?null:btn('تخطّى '+U(ses.clip).the,nextGroup),btn('صعب',null,'',{id:'hard'}),btn('حفظته',null,'',{id:'done'}),sp))));
+    el('div',{class:'more'},ses.solo||ses.review?null:btn(U(ses.clip).the+' السابق',prevPart),ses.solo||ses.review?null:btn('تخطّى '+U(ses.clip).the,nextGroup),btn('صعب',null,'',{id:'hard'}),btn('حفظته',null,'',{id:'done'}),sp))));
   scrollTo(0,0);mini();tick(au.currentTime);
 }
 $('mopen').onclick=showPlay;$('mpp').onclick=toggle;$('mend').onclick=()=>{endSession()};
@@ -1086,6 +1156,7 @@ function showEdit(ask0){
 (async()=>{
   try{db=await openDB();lib=(await tx('clips','readonly',t=>t.objectStore('clips').getAll())||[]).sort((a,b)=>b.added-a.added);navigator.storage?.persist?.().catch(()=>{})}catch(e){db=null}
   if(!LS.get('named')&&!standalone()&&!LS.get('inst'))showInstall();else if(!LS.get('named'))showWelcome();else if(!LS.get('toured'))showTour();else showLib();
+  for(const c of lib){let ch=false;for(const p of c.parts)if(p.done&&!p.sr){p.sr={lvl:0,due:today()};ch=true}if(ch)save(c)}
   await addReady();if(view==='lib')showLib();else if(view==='matns')showMatns();
   checkUpdate(false);
 })();
