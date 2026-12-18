@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>سماع</title>
+<title>سمّاع</title>
 <meta name="claude:search" content="Arabic memorization-by-listening tool. A person adds an audio clip, sees each word glow as it is recited, has it cut at pauses or uses a ready verse-by-verse split with the book commentary, adjusts the cuts on a waveform, then plays a session that repeats each part, leaves a gap to recite, and links each part to the ones before it. Petrol and coral audio player with large buttons. Also: audio looper, segment repeater, recitation trainer, hifz player.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="سماع">
+<meta name="apple-mobile-web-app-title" content="سمّاع">
 <meta name="theme-color" content="#0b4452">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-black-180.png">
@@ -94,9 +94,9 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--coral);flex:none}
 .play .in{display:flex;flex-direction:column;gap:14px;text-align:center}
 .play .head{display:flex;gap:10px;align-items:center}.play .head b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .play button{background:var(--key);color:#fff}
-#kind{font-size:clamp(32px,10vw,50px);line-height:1.3;font-weight:700;margin-top:auto}#kind.r{color:#fff}
-#what{font-size:23px}#round{color:rgb(255 255 255/.78);margin-bottom:auto}
-#read{max-height:36vh;overflow:auto;padding:14px 16px;margin:-14px -16px}#read .wd{transition:color .3s,text-shadow .3s}#read .wd.on{color:#fff;text-shadow:0 0 6px rgb(var(--glow)/.95),0 0 14px rgb(var(--glow)/.5)}
+#kind{font-size:15px;line-height:1.4;font-weight:700;margin:auto auto 0;width:max-content;max-width:100%;padding:5px 16px;border-radius:99px;background:rgb(255 255 255/.12);transition:background .3s,color .3s}#kind.r{background:var(--coral);color:var(--oncoral)}
+#what{font-size:15px;opacity:.8}#round{font-size:13px;color:rgb(255 255 255/.65);margin-bottom:auto}
+#read{max-height:46vh;overflow:auto;padding:14px 16px;margin:-6px -16px;font-size:clamp(24px,7.2vw,34px);line-height:1.9;font-weight:600}#read .wd{transition:color .3s,text-shadow .3s}#read .wd.on{color:#fff;text-shadow:0 0 6px rgb(var(--glow)/.95),0 0 14px rgb(var(--glow)/.5)}
 #sharh{background:#fff;color:#1b1b1b;border-radius:22px;text-align:start;margin-top:6px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0/.25)}
 #sharh .sh-top{background:linear-gradient(120deg,var(--coral),var(--coral2));color:var(--oncoral);padding:14px 16px;display:flex;gap:12px;align-items:center}
 #sharh .sh-top svg{width:34px;height:34px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}#sharh h2{margin:0;font-size:20px;line-height:1.3}#sharh .sh-top p{margin:0;font-size:13px;opacity:.85}
@@ -237,7 +237,13 @@ body[data-scene=prog] #bgfx .b1{--c:var(--ok)}body[data-scene=prog] #bgfx .b3{--
 .cont{display:flex;gap:14px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border-radius:22px;text-align:start}.cont .pi{width:46px;height:46px;border-radius:50%;background:var(--coral);color:var(--oncoral);display:grid;place-items:center;flex:none}.cont .pi svg{width:20px;height:20px;fill:currentColor;stroke:none}.cont b{display:block}.cont span{font-size:14px;color:var(--soft)}
 .tip{text-align:center;color:var(--soft);font-size:15px;margin:auto 0 0;padding-top:22px}
 /* النبض في القائمة الرئيسية بس، والباقي ألوان تذوب */
-#bgfx .rip{opacity:0;transition:opacity .9s}body[data-view=lib] #bgfx .rip{opacity:1}
+#bgfx .rip{display:none}
+html,body{overflow-x:hidden}
+.home .logo .rp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}.home .logo .rp i{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid var(--wave);opacity:0;animation:ripple 18s cubic-bezier(.2,.6,.3,1) infinite}.home .logo .rp i:nth-child(2){animation-delay:-9s}
+.tiles{position:relative;margin-bottom:44px}
+.hint{position:absolute;display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap;animation:hintin .8s 1.2s both,bob 3.5s 2s ease-in-out infinite}.hint.up{flex-direction:column-reverse}
+.hint svg{width:26px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hint.up svg{transform:scaleY(-1)}
+@keyframes hintin{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}@keyframes bob{0%,100%{rotate:-5deg}50%{rotate:-2deg;translate:0 -2px}}
 body:not([data-view=lib]) #bgfx .b{opacity:.42}body:not([data-view=lib]) #bgfx .b1{animation-duration:18s}body:not([data-view=lib]) #bgfx .b2{animation-duration:22s}body:not([data-view=lib]) #bgfx .b3{animation-duration:15s;width:70vmax;height:70vmax}
 body[data-scene=set] #bgfx .b1{--c:var(--wave2)}body[data-scene=set] #bgfx .b2{--c:var(--d2)}body[data-scene=set] #bgfx .b3{--c:var(--coral)}
 body[data-scene=clip] #bgfx .b1{--c:var(--wave)}body[data-scene=clip] #bgfx .b2{--c:var(--coral2)}body[data-scene=clip] #bgfx .b3{--c:var(--d3)}
@@ -261,8 +267,8 @@ li.grp .go,li.grp .go .soft{color:inherit!important}
 .gradep{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:rise .4s cubic-bezier(.2,.9,.3,1.2)}.gradep button{min-height:84px;font-size:24px;font-weight:700;color:#fff!important}
 .gok{background:#2fa07a!important}.gbad{background:#d9453d!important}
 .carb{display:flex;align-items:center;justify-content:center;gap:8px;background:rgb(255 255 255/.1)!important}.carb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.play.car .plogo,.play.car #read,.play.car #shall,.play.car .more,.play.car #loop,.play.car .head b{display:none!important}
-.play.car #kind{font-size:clamp(54px,16vw,84px)}.play.car #what{font-size:34px;font-weight:700}
+.play.car .plogo,.play.car #shall,.play.car .more,.play.car #loop,.play.car .head b{display:none!important}
+.play.car #kind{font-size:22px;padding:6px 20px}.play.car #what{font-size:18px}.play.car #read{font-size:clamp(32px,9.5vw,48px);line-height:1.8;max-height:42vh}.play.car .keys.car button{min-height:17vh}
 .keys.car{grid-template-columns:1fr 1.25fr 1fr}.keys.car button{min-height:28vh;font-size:26px;border-radius:24px}.play.car .gradep button{min-height:22vh;font-size:32px}
 .revc{display:flex;gap:14px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border-radius:22px;text-align:start;background:linear-gradient(120deg,var(--d1),var(--d3))!important;color:#fff!important;border:0}
 .revc .pi{width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center;flex:none}.revc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.revc b{display:block;font-size:19px}.revc span{font-size:14px;opacity:.85}
@@ -277,7 +283,7 @@ dialog::backdrop{background:rgb(0 20 26/.6)}dialog h2{margin-top:0}
 .cnt-row{display:flex;gap:8px;align-items:center;justify-content:flex-end}.cnt-row .numin{width:88px;text-align:center;font-size:20px;font-weight:700}.inf{font-size:26px;width:56px;padding:0}.inf.on{background:var(--coral);color:var(--oncoral)}
 .bad{background:#b3261e;color:#fff}
 </style>
-<div id="app"><section class="top"><div class="in"><h1>سماع</h1></div></section><section class="body"><div class="in"><p class="soft">أفتح مقاطعك...</p></div></section></div>
+<div id="app"><section class="top"><div class="in"><h1>سمّاع</h1></div></section><section class="body"><div class="in"><p class="soft">أفتح مقاطعك...</p></div></section></div>
 <div id="bgfx" aria-hidden="true"><div class="pat"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><div class="rip"><i></i><i></i><i></i></div><div class="veil"></div></div>
 <div id="mini" hidden><div class="in"><button class="go" id="mopen"></button><button id="mpp">أوقف</button><button id="mend">إنهاء</button></div></div>
 <dialog id="dlg"></dialog>
@@ -641,11 +647,11 @@ function pickReciter(g){const d=$('dlg');
 function sendProgress(){
   const data={app:'sama',v:1,at:Date.now(),clips:lib.map(c=>({preset:c.preset||null,title:c.title,dur:c.dur,n:c.parts.length,fav:!!c.fav,o:c.o,parts:c.parts.map(p=>({heard:p.heard,hard:p.hard,done:!!p.done,note:p.note,text:p.text}))}))};
   const d=new Date(),name='taqaddum-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json',f=new File([JSON.stringify(data)],name,{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'تقدمي في سماع'}).catch(()=>{});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'تقدمي في سمّاع'}).catch(()=>{});
   else{const u=URL.createObjectURL(f),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 }
 $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let data;
-  try{data=JSON.parse(await f.text());if(data.app!=='sama'||!Array.isArray(data.clips))throw 0}catch(x){return notice('هذا الملف مو ملف تقدم من سماع.')}
+  try{data=JSON.parse(await f.text());if(data.app!=='sama'||!Array.isArray(data.clips))throw 0}catch(x){return notice('هذا الملف مو ملف تقدم من سمّاع.')}
   let ok=0;const miss=[];
   for(const x of data.clips){const c=lib.find(c=>(x.preset&&c.preset===x.preset)||(Math.abs(c.dur-x.dur)<.6&&c.parts.length===x.n));
     if(!c||c.parts.length!==x.n){miss.push(x.title);continue}
@@ -655,13 +661,13 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-10';
+const APP_V='2026.12.18-11';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
   try{v=(await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v}catch(e){if(loud)notice('ما قدرت أتحقق، تأكد إن عندك إنترنت.');return}
   if(v&&v!==APP_V)showUpd(v);else if(loud)notice('عندك آخر نسخة'+ya()+' ('+APP_V+').')}
-function showUpd(v){if(document.querySelector('.upd'))return;const b=el('div',{class:'upd',role:'status'},el('span',{},'فيه تحديث جديد لسماع'),btn('حدّث الحين',doUpdate),btn('✕',()=>b.remove(),'x',{'aria-label':'لاحقًا'}));document.body.append(b)}
+function showUpd(v){if(document.querySelector('.upd'))return;const b=el('div',{class:'upd',role:'status'},el('span',{},'فيه تحديث جديد لسمّاع'),btn('حدّث الحين',doUpdate),btn('✕',()=>b.remove(),'x',{'aria-label':'لاحقًا'}));document.body.append(b)}
 async function doUpdate(){const b=document.querySelector('.upd span');if(b)b.textContent='أحدّث...';
   try{await swReg?.update()}catch(e){}
   try{for(const k of await caches.keys())if(k.startsWith('sama-page'))await caches.delete(k)}catch(e){}
@@ -736,13 +742,13 @@ let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();in
 const guessDev=()=>{const u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return'apple';if(/Android/.test(u))return'android';return'pc'};
 let instDev=null;
 const INST={
- apple:['آيفون أو آيباد',[['افتح هذي الصفحة في سفاري.'],['اضغط زر المشاركة تحت الشاشة (فوق في الآيباد).','send'],['انزل واختر «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «إضافة»، وافتح سماع من أيقونته.']]],
- android:['أندرويد',[['افتح هذي الصفحة في كروم.'],['اضغط زر القائمة ⋮ فوق.','dots'],['اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «تثبيت»، وافتح سماع من أيقونته.']]],
- pc:['كمبيوتر',[['افتح هذي الصفحة في كروم أو إيدج.'],['في شريط العنوان اضغط أيقونة التثبيت (شاشة عليها سهم). أو من القائمة ⋮ اختر «تثبيت سماع».','send'],['اضغط «تثبيت»، ويطلع لك سماع في نافذة لحاله.','home']],'في الماك على سفاري: من قائمة «ملف» اختر «إضافة إلى Dock».']};
+ apple:['آيفون أو آيباد',[['افتح هذي الصفحة في سفاري.'],['اضغط زر المشاركة تحت الشاشة (فوق في الآيباد).','send'],['انزل واختر «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «إضافة»، وافتح سمّاع من أيقونته.']]],
+ android:['أندرويد',[['افتح هذي الصفحة في كروم.'],['اضغط زر القائمة ⋮ فوق.','dots'],['اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','home'],['اضغط «تثبيت»، وافتح سمّاع من أيقونته.']]],
+ pc:['كمبيوتر',[['افتح هذي الصفحة في كروم أو إيدج.'],['في شريط العنوان اضغط أيقونة التثبيت (شاشة عليها سهم). أو من القائمة ⋮ اختر «تثبيت سمّاع».','send'],['اضغط «تثبيت»، ويطلع لك سمّاع في نافذة لحاله.','home']],'في الماك على سفاري: من قائمة «ملف» اختر «إضافة إلى Dock».']};
 function showInstall(dev,back){view='install';instDev=dev||null;fx(true);scene('');$('mini').hidden=true;const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;
   const next=()=>{LS.set('inst','1');back?back():showWelcome()};let box;
   if(!dev){const g=guessDev(),pick=(k,ic,t,sub)=>btn([svg(ic),el('div',{},el('b',{},t),el('span',{},sub))],()=>showInstall(k,back),k===g?'main':'');
-    box=el('section',{class:'wel'},lg,el('h1',{},'خلّ سماع على جهازك'),el('p',{class:'soft'},'يصير مثل التطبيق: أيقونة على الشاشة، ويفتح لحاله بدون شريط المتصفح. وش جهازك؟'),
+    box=el('section',{class:'wel'},lg,el('h1',{},'خلّ سمّاع على جهازك'),el('p',{class:'soft'},'يصير مثل التطبيق: أيقونة على الشاشة، ويفتح لحاله بدون شريط المتصفح. وش جهازك؟'),
       el('div',{class:'choice'},pick('apple','dev1','آبل','آيفون أو آيباد'),pick('android','dev1','أندرويد','جوال أو تابلت'),pick('pc','pc','كمبيوتر','ويندوز أو ماك')),
       btn(back?'رجوع':'أكمل من المتصفح',next,'',{style:'background:none;color:var(--soft)'}))}
   else{const [t,steps,note]=INST[dev],st=(n,[x,ic])=>el('li',{},el('span',{class:'k'},n),el('span',{},x),ic&&svg(ic));
@@ -757,12 +763,12 @@ function showWelcome(){view='welcome';fx(true);scene('');$('mini').hidden=true;
   const go=()=>{const v=inp.value.trim();LS.set('name',v||null);LS.set('named','1');showTour()};
   inp.onkeydown=e=>{if(e.key==='Enter')go()};
   const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;
-  mount(el('section',{class:'wel'},lg,el('h1',{},'أهلًا بك في سماع'),el('p',{class:'soft'},'وش اسمك؟ عشان أناديك فيه.'),inp,btn('كمّل',go,'main'),btn('بدون اسم',()=>{inp.value='';go()},'',{style:'background:none;color:var(--soft)'})));
+  mount(el('section',{class:'wel'},lg,el('h1',{},'أهلًا بك في سمّاع'),el('p',{class:'soft'},'وش اسمك؟ عشان أناديك فيه.'),inp,btn('كمّل',go,'main'),btn('بدون اسم',()=>{inp.value='';go()},'',{style:'background:none;color:var(--soft)'})));
   aim(lg);setTimeout(()=>inp.focus(),300)}
 function slides(){const f=firstName();
   const demo=el('div',{class:'demo'},el('span',{class:'w'},'يقول'),' ',el('span',{class:'w'},'راجي'),' ',el('span',{class:'w'},'عفو'));
   return[
-  ['logo',f?'هلا يا '+f:'هلا فيك','سماع يساعدك تحفظ بالسمع: تسمع البيت/الجزء، تردده، وتربطه باللي قبله. خذ جولة سريعة.'],
+  ['logo',f?'هلا يا '+f:'هلا فيك','سمّاع يساعدك تحفظ بالسمع: تسمع البيت/الجزء، تردده، وتربطه باللي قبله. خذ جولة سريعة.'],
   ['book','اختر المتن والقارئ','اضغط «المتون» ثم «الجزرية» واختر القارئ. النجمة تخلي قارئك المفضل أول واحد، ويفتح بزر «ابدأ».'],
   ['rep','جلسة الحفظ','اختر من وين لوين، وكم مرة يتكرر البيت/الجزء. بعد كل مرة تسمع نغمة «دورك» وتجيك سكتة تردد فيها. والربط يسمعك البيت/الجزء مع اللي قبله عشان يثبت.'],
   ['inf','تكرار بلا نهاية','زر ∞ في الجلسة يخلي البيت/الجزء يتكرر لين تطفيه. وزر «كرره» جنب كل واحد يكرره لحاله.'],
@@ -786,7 +792,7 @@ function shareFlow(){const d=$('dlg');d.onclose=null;
   const home=()=>d.replaceChildren(el('h2',{},'تشارك تقدمك مع جهاز ثاني'),el('p',{class:'soft'},'ينتقل المحفوظ والعدادات والصعب والمفضلة. الصوت ما يحتاج ينتقل، الجهاز الثاني ينزله لحاله.'),
     el('div',{class:'choice'},btn([svg('send'),el('div',{},el('b',{},'أرسل من هذا الجهاز'),el('span',{},'تطلع ملف صغير وترسله'))],send),btn([svg('recv'),el('div',{},el('b',{},'استلم في هذا الجهاز'),el('span',{},'عندك ملف من جهازك الثاني'))],recv)),
     btn('إغلاق',()=>d.close(),'',{style:'width:100%;margin-top:12px'}));
-  const send=()=>d.replaceChildren(el('h2',{},'أرسل تقدمك'),el('ol',{class:'steps'},el('li',{},'اضغط «أرسل الملف» تحت.'),el('li',{},'اختر AirDrop للجهاز الثاني، أو أرسله لنفسك في واتساب.'),el('li',{},'في الجهاز الثاني: افتح سماع، واضغط «تبغى تشارك تقدمك» ثم «استلم».')),
+  const send=()=>d.replaceChildren(el('h2',{},'أرسل تقدمك'),el('ol',{class:'steps'},el('li',{},'اضغط «أرسل الملف» تحت.'),el('li',{},'اختر AirDrop للجهاز الثاني، أو أرسله لنفسك في واتساب.'),el('li',{},'في الجهاز الثاني: افتح سمّاع، واضغط «تبغى تشارك تقدمك» ثم «استلم».')),
     btn('أرسل الملف',sendProgress,'main'),btn('رجوع',home,'',{style:'width:100%;margin-top:10px'}));
   const recv=()=>d.replaceChildren(el('h2',{},'استلم تقدمك'),el('ol',{class:'steps'},el('li',{},'لو وصلك بـAirDrop أو واتساب، احفظه في «الملفات».'),el('li',{},'اضغط «اختر الملف» تحت، واختره.'),el('li',{},'يندمج مع تقدمك هنا وما يمسح شي.')),
     btn('اختر الملف',()=>{d.close();$('imp').click()},'main'),btn('رجوع',home,'',{style:'width:100%;margin-top:10px'}));
@@ -805,22 +811,29 @@ function revCard(){const gs=rows().filter(r=>(r.cs||[r.c])[0].parts.some(p=>p.sr
   if(!due.length){const nd=Math.min(...gs.map(g=>nextDue(reviewClip(g))??999));return el('div',{class:'revn'},el('span',{},'✓ ما عليك مراجعة اليوم'+(nd<999?'، الجاية '+dayWord(nd):'')),cal)}
   const [g,n]=due[0],u=U(reviewClip(g)),k=Math.min(n,DAILY);
   return el('div',{},btn([el('span',{class:'pi'},svg('rev')),el('div',{},el('b',{},'مراجعة اليوم: '+(k===1?u.one+' واحد':k===2?(u.one==='بيت'?'بيتين':'جزأين'):k+' '+(k>10?u.one:u.pl))),el('span',{},(g.group||g.c.title)+(n>DAILY?`، والباقي ${n-DAILY} بكرة`:'')+'، ابدأ الحين'))],()=>startReview(g),'revc'),el('div',{class:'revn'},el('span',{},''),cal))}
+// سهم صغير مائل فيه معلومة، يأشر على وحدة من البلاطات
+const HINTS=[[0,'سمعت الجزرية؟'],[3,'فيه ألوان بالداخل'],[1,'كم حفظت لين الحين؟'],[2,'تعرف وضع السيارة؟'],[3,'غيّر اسمك من هنا']];let hintNow=null;
+function addHint(box,fresh){const ts=box.querySelector('.tiles');if(!ts)return;if(fresh||!hintNow)hintNow=HINTS[Math.floor(Math.random()*HINTS.length)];const[k,t]=hintNow,tile=ts.children[k];if(!tile)return;
+  const h=el('div',{class:'hint'+(k===0?' up':''),'aria-hidden':'true'});h.innerHTML='<svg viewBox="0 0 26 22"><path d="M8 20C7 12 11 6 19 3"/><path d="M13 2.5l6 .5-2.5 5.5"/></svg>';h.append(el('span',{},t));ts.append(h);
+  requestAnimationFrame(()=>{const a=ts.getBoundingClientRect(),r=tile.getBoundingClientRect(),hw=h.offsetWidth;
+    if(k===0){h.style.top=(r.top-a.top-h.offsetHeight+10)+'px';h.style.left=(r.left-a.left+18)+'px'}
+    else{h.style.top=(r.bottom-a.top+2)+'px';h.style.left=Math.max(0,Math.min(a.width-hw,r.left-a.left+r.width/2-hw/2))+'px'}})}
 function showLib(how){
   clip=null;view='lib';fx(true);if(how==='burst')navDir='none';
-  const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;const f=firstName(),gs=rows(),orn=el('div',{class:'orn','aria-hidden':'true'});orn.innerHTML=STAR;
+  const lg=el('div',{class:'logo'});lg.innerHTML=LOGO;lg.prepend(el('div',{class:'rp'},el('i'),el('i')));const f=firstName(),gs=rows(),orn=el('div',{class:'orn','aria-hidden':'true'});orn.innerHTML=STAR;
   let last=null;try{last=JSON.parse(LS.get('last')||'null')}catch(e){}const lc=last&&lib.find(c=>c.id===last.id);
   const tile=(ic,t,fn,cls)=>{const b=btn([svg(ic),t],()=>zoomTile(b,fn),'tile'+(cls?' '+cls:''));return b};
   const mt=tile('bookA',el('span',{},'المتون',el('small',{},lib.length?`عددها ${gs.length}`:'أجهزها...')),()=>showMatns(),'big');
   const fresh=app.dataset.v!=='lib';
   const box=el('section',{class:'home'},
-    el('div',{class:'hero'},lg,el('h1',{},'سماع'),orn,el('p',{},f?`هلا يا ${f}، وش نحفظ اليوم؟`:'وش نحفظ اليوم؟')),
+    el('div',{class:'hero'},lg,el('h1',{},'سمّاع'),orn,el('p',{},f?`هلا يا ${f}، وش نحفظ اليوم؟`:'وش نحفظ اليوم؟')),
     busy?el('p',{class:'status',role:'status'},busy):null,
     el('div',{class:'tiles'+(fresh?' stagger':'')},mt,tile('progA','تقدمي',()=>showProg()),tile('guideA','الدليل',()=>showTour()),tile('gear','الإعدادات',()=>showSettings())),
     revCard(),
     lc?btn([el('span',{class:'pi'},svg('play')),el('div',{},el('b',{},'كمّل من وين وقفت'),el('span',{},`${lc.group||lc.title}${lc.reciter?'، '+lc.reciter:''}، ${U(lc).thepl} ${last.a+1} إلى ${last.b+1}`))],()=>{openClip(lc);showSetup(last.a,last.b)},'cont'):null,
     !db&&lib.length?el('p',{class:'soft',style:'text-align:center;margin-top:12px'},'المتصفح ما يسمح بالحفظ الحين، فتقدمك يروح إذا سكّرت الصفحة.'):null,
     el('p',{class:'tip'},'✦ '+TIPS[Math.floor(Math.random()*TIPS.length)]));
-  mount(box);mini();aim(lg);
+  mount(box);mini();aim(lg);addHint(box,fresh);
 }
 const homeBtn=()=>btn('القائمة الرئيسية',back(()=>showLib()));
 function showMatns(){clip=null;view='matns';fx(true);
@@ -845,7 +858,7 @@ function showSettings(){clip=null;view='settings';fx(true);const slot=el('div'),
     el('div',{class:'set'},slot,
       el('h2',{},'الألوان'),el('div',{class:'pals'},PALS.map(([k,t,a,b])=>btn([el('i',{style:`background:linear-gradient(135deg,${a} 50%,${b} 50%)`}),t],()=>{setPal(k);showSettings()},'pal'+(k===cur?' on':''),{'aria-pressed':k===cur}))),
       el('h2',{},'أشياء ثانية'),
-      btn(LS.get('ics')?'التذكير اليومي: '+LS.get('ics'):'ذكّرني كل يوم بالمراجعة',remindCal),btn('ثبّت سماع على جهازك',()=>showInstall(null,back(()=>showSettings()))),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',shareFlow),
+      btn(LS.get('ics')?'التذكير اليومي: '+LS.get('ics'):'ذكّرني كل يوم بالمراجعة',remindCal),btn('ثبّت سمّاع على جهازك',()=>showInstall(null,back(()=>showSettings()))),btn('تبغى تشارك تقدمك مع جهاز ثاني؟',shareFlow),
       btn('تحقق من التحديث',()=>checkUpdate(true)),el('p',{class:'soft',style:'text-align:center;margin:0'},'النسخة '+APP_V)));
   mount(box);mini()}
 async function del(c){
@@ -949,7 +962,7 @@ function makeReviewPlan(c,items){const parts=[],nums=[],st=[];let t=0;
 async function startReview(g){const c=reviewClip(g),items=dueAll(c).slice(0,DAILY);if(!items.length)return;
   clip=c;pcm=null;try{pcm=await getPcm(c.id)}catch(e){}if(!pcm)return notice('الصوت ما جهز بعد. انتظر ثانية وحاول.');
   endSession(true);pv.pause();const plan=makeReviewPlan(c,items);
-  ses={clip:c,plan,lap:1,ov:false,solo:false,review:{items,res:[]},wait:null,url:URL.createObjectURL(planBlob(plan,pcm)),done:false};idx=0;seeking=false;openNote=false;wantRate=c.o.speed;
+  ses={clip:c,plan,lap:1,ov:false,solo:false,review:{items,res:[]},wait:null,...blobUrl(planBlob(plan,pcm)),done:false};idx=0;seeking=false;openNote=false;wantRate=c.o.speed;
   au.src=ses.url;au.defaultPlaybackRate=wantRate;resume();showPlay()}
 function grade(ok){if(!ses?.review||ses.wait==null)return;const k=ses.wait,i=ses.review.items[k];gradeSR(ses.clip,i,ok);ses.review.res[k]=ok;ses.wait=null;
   const j=ses.plan.st.findIndex(s=>s.rv===k+1);if(j>=0){seek(ses.plan.st[j].s);resume()}else{au.pause();ses.done=true;tick(ses.plan.dur)}}
@@ -962,10 +975,10 @@ function remindCal(){const d=$('dlg'),t=el('input',{type:'time',id:'rt',value:LS
   const add=()=>{const[h,m]=(t.value||'06:30').split(':'),z=n=>String(n).padStart(2,'0'),now=new Date(),st=new Date();st.setDate(st.getDate()+(st.getHours()*60+st.getMinutes()>=(+h*60+ +m)?1:0));
     const ds=`${st.getFullYear()}${z(st.getMonth()+1)}${z(st.getDate())}T${z(h)}${z(m)}00`,stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
     const url=location.href.split('#')[0].split('?')[0];
-    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sama//ar','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:sama-daily-'+Date.now()+'@sama','DTSTAMP:'+stamp,'DTSTART:'+ds,'DURATION:PT15M','RRULE:FREQ=DAILY','SUMMARY:سماع: مراجعة اليوم','DESCRIPTION:افتح سماع وراجع حفظك. '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:وقت مراجعة سماع','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sama//ar','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:sama-daily-'+Date.now()+'@sama','DTSTAMP:'+stamp,'DTSTART:'+ds,'DURATION:PT15M','RRULE:FREQ=DAILY','SUMMARY:سمّاع: مراجعة اليوم','DESCRIPTION:افتح سمّاع وراجع حفظك. '+url,'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:وقت مراجعة سمّاع','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     LS.set('ics',t.value);const f=new File([ics],'sama-reminder.ics',{type:'text/calendar'}),u=URL.createObjectURL(f),a=el('a',{href:u,download:'sama-reminder.ics'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
     d.replaceChildren(el('h2',{},'خلاص تقريبًا'),el('ol',{class:'steps'},el('li',{},'يطلع لك «إضافة إلى التقويم» أو ملف اسمه sama-reminder.'),el('li',{},'اضغط «إضافة الكل» أو افتح الملف واختر التقويم.'),el('li',{},'كل يوم الساعة '+t.value+' يجيك تنبيه.')),
-      el('p',{class:'soft'},'لو ما طلع شي، افتح سماع من سفاري نفسه وجرّب مرة ثانية.'),btn('تم',()=>d.close(),'main'))};
+      el('p',{class:'soft'},'لو ما طلع شي، افتح سمّاع من سفاري نفسه وجرّب مرة ثانية.'),btn('تم',()=>d.close(),'main'))};
   d.replaceChildren(el('h2',{},'ذكّرني كل يوم'),el('p',{class:'soft'},'نضيف موعد يومي في تقويم جوالك، وينبهك وقت المراجعة. تقدر تغيّره أو تحذفه من التقويم أي وقت.'),
     el('label',{for:'rt'},'الساعة كم؟'),t,el('div',{class:'row',style:'margin-top:16px'},btn('أضفه للتقويم',add,'main'),btn('إلغاء',()=>d.close())));d.onclose=null;d.showModal()}
 /* ---------- المشغل ---------- */
@@ -975,7 +988,7 @@ function startSession(c,list,ov){LS.set('last',JSON.stringify({id:c.id,a:list[0]
   if(!list.length)return;
   endSession(true);pv.pause();
   const plan=makePlan(list.map(i=>({...c.parts[i],ref:c.parts[i]})),list.map(i=>i+1),{...c.o,...ov,chime:true});
-  ses={clip:c,plan,lap:1,ov:null,solo:list.length===1,url:URL.createObjectURL(planBlob(plan,pcm)),done:false};idx=0;seeking=false;openNote=false;wantRate=c.o.speed;
+  ses={clip:c,plan,lap:1,ov:null,solo:list.length===1,...blobUrl(planBlob(plan,pcm)),done:false};idx=0;seeking=false;openNote=false;wantRate=c.o.speed;
   au.src=ses.url;au.defaultPlaybackRate=wantRate;resume();showPlay();
 }
 function resume(){if(!ses)return;if(ses.done){ses.done=false;seek(0)}au.playbackRate=wantRate;au.preservesPitch=true;
@@ -983,7 +996,11 @@ function resume(){if(!ses)return;if(ses.done){ses.done=false;seek(0)}au.playback
   au.play().then(media).catch(e=>{if(e.name==='NotAllowedError')fault('المتصفح يحتاج ضغطة منك. اضغط «شغّل».');else if(e.name!=='AbortError')fault('ما اشتغل الصوت. ('+e.name+')')});
   setTimeout(()=>{if(ses===me&&!au.paused&&!seeking&&au.currentTime===t0)fault('الصوت واقف وما تحرك. ارجع وافتح المقطع من جديد. (حالة '+au.readyState+')')},5000)}
 const fault=t=>{const e=$('err');if(e){e.textContent=t;e.hidden=!t}};
-au.onerror=()=>{if(ses)fault('المتصفح ما قدر يقرأ الصوت. (خطأ '+(au.error?.code||'؟')+')')};
+const blobUrl=b=>({blob:b,url:URL.createObjectURL(b)});
+// أحيانًا المتصفح يرفض الملف أول مرة: نعيد بناءه مرة وحدة بنفس المكان قبل ما نطلع خطأ
+au.onerror=async()=>{if(!ses)return;if(!ses.retried&&ses.blob){ses.retried=true;const t=au.currentTime||0,s=ses;try{const nb=new Blob([await s.blob.arrayBuffer()],{type:'audio/wav'});if(ses!==s)return;URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(nb);au.src=s.url;au.defaultPlaybackRate=wantRate;
+    await new Promise(r=>{au.addEventListener('loadedmetadata',r,{once:true});setTimeout(r,3000)});if(t)au.currentTime=t;resume();return}catch(e){}}
+  fault('المتصفح ما قدر يقرأ الصوت. (خطأ '+(au.error?.code||'؟')+')')};
 const toggle=()=>au.paused?resume():au.pause();
 function endSession(swap){if(!ses)return;const u=ses.url;ses=null;au.pause();if(!swap){au.removeAttribute('src');au.load()}URL.revokeObjectURL(u);mini();if('mediaSession'in navigator)navigator.mediaSession.metadata=null}
 const stepAt=t=>{const i=ses.plan.st.findIndex(s=>t<s.e-.005);return i<0?ses.plan.st.length-1:i};

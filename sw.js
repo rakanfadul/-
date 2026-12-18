@@ -1,4 +1,4 @@
-/* سماع: يخلي الموقع يشتغل بدون إنترنت، ويجيب آخر نسخة أول ما يكون فيه إنترنت */
+/* سمّاع: يخلي الموقع يشتغل بدون إنترنت، ويجيب آخر نسخة أول ما يكون فيه إنترنت */
 const PAGE='sama-page-v1',FILES='sama-files-v1';
 const CORE=['./','index.html','manifest.json','icon-black-180.png','icon-black-512.png','preset-suwaid.json','preset-ghamdi.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(PAGE).then(c=>c.addAll(CORE)).catch(()=>{}));self.skipWaiting()});
