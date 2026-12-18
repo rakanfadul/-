@@ -527,7 +527,8 @@ function makePlan(parts,nums,o){
   return{parts,nums,o,st,dur:st.at(-1)?.e||0};
 }
 /* وحدة التقسيم: الأبيات للمنظومات، والأجزاء للمتون النثرية */
-const UNITS={'بيت':{one:'بيت',two:'بيتين',acc:'بيتًا',the:'البيت',pl:'أبيات',thepl:'الأبيات',each:'كل بيت'},'جزء':{one:'جزء',two:'جزأين',acc:'جزءًا',the:'الجزء',pl:'أجزاء',thepl:'الأجزاء',each:'كل جزء'},'حديث':{one:'حديث',two:'حديثين',acc:'حديثًا',pl:'أحاديث'}};
+const UNITS={'بيت':{one:'بيت',two:'بيتين',acc:'بيتًا',the:'البيت',pl:'أبيات',thepl:'الأبيات',each:'كل بيت'},'جزء':{one:'جزء',two:'جزأين',acc:'جزءًا',the:'الجزء',pl:'أجزاء',thepl:'الأجزاء',each:'كل جزء'},'حديث':{one:'حديث',two:'حديثين',acc:'حديثًا',pl:'أحاديث'},'باب':{one:'باب',two:'بابين',acc:'بابًا',pl:'أبواب'}};
+const SU=c=>UNITS[(c?.secWord||'').replace(/^ال/,'')]||UNITS['حديث'];
 // العدد مع المعدود: 3 أجزاء، 30 جزءًا، 458 جزءًا
 const numU=(n,u)=>{if(n===1)return u.one+' واحد';if(n===2)return u.two;const r=n%100;return n+' '+(r>=3&&r<=10?u.pl:r>=11?u.acc:u.one)};
 const U=c=>UNITS[c?.unit||(c?.preset?'بيت':'جزء')];
@@ -630,7 +631,7 @@ $('file').onchange=async e=>{
 };
 const pick=()=>$('file').click();
 /* تسجيلات معروفة: تقسيمها وشرحها جاهز، والصوت يضيفه المستخدم من جهازه */
-const PRESETS=['preset-suwaid.json','preset-ghamdi.json','preset-nawawi-qaryu.json'];let PR=null;
+const PRESETS=['preset-suwaid.json','preset-ghamdi.json','preset-nawawi-qaryu.json','preset-adhkar-qaryu.json'];let PR=null;
 const presets=async()=>PR||(PR=(await Promise.all(PRESETS.map(f=>fetch(f).then(r=>r.json()).catch(()=>null)))).filter(Boolean));
 /* التسجيلات الموجودة في الموقع تُضاف لحالها أول مرة */
 async function addReady(){for(const r of await presets()){try{
@@ -686,7 +687,7 @@ function showSecs(g){clip=null;view='secs';fx(true);secsNow=g.group;g=rows().fin
       btn([el('b',{},c.title),el('span',{class:'soft num'},numU(b,u)+(a&&!all?`، حفظت ${a}`:'')+(all?'، محفوظ كله':''))],open,'go',{'aria-label':secLabel(c)+': '+c.title}))});
   const back0=g.cs[0].shelf?btn(g.cs[0].shelf.split(' – ')[0],back(()=>showShelf(g.cs[0].shelf))):btn('المتون',back(()=>showMatns()));
   const box=el('section',{class:'mat'},el('div',{class:'hd'},el('h1',{},g.group),back0),
-    el('div',{class:'prog'},ring(k,n,110),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظته كله':`حفظت ${k} من ${numU(n,U(g.cs[0]))}`),el('p',{class:'soft'},`${numU(secNums(g).length,UNITS['حديث'])}، بصوت ${[...new Set(g.cs.map(c=>c.reciter))].join(' و')}`))),
+    el('div',{class:'prog'},ring(k,n,110),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظته كله':`حفظت ${k} من ${numU(n,U(g.cs[0]))}`),el('p',{class:'soft'},`${numU(secNums(g).length,SU(g.cs[0]))}، بصوت ${[...new Set(g.cs.map(c=>c.reciter))].join(' و')}`))),
     el('ul',{class:'list secs'+(app.dataset.v!=='secs'?' stagger':'')},items),
     g.cs[0].source?el('p',{class:'tip'},'النص من «'+g.cs[0].source+'».'):null);
   mount(box);mini()}
@@ -704,7 +705,7 @@ function rows(){const out=[],seen={};for(const c of lib){if(!c.group){out.push({
   return out.sort((a,b)=>(b.group&&b.cs.some(c=>c.fav)?1:0)-(a.group&&a.cs.some(c=>c.fav)?1:0))}
 const FOLDER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>';
 function groupRow(g){return groupRow0(g,true)}
-function groupRow0(g){if(isSec(g)){const[k,n]=gDone(g);return el('li',{class:'grp'},ring(k,n,62),btn([el('b',{},g.group),el('span',{class:'soft num'},`${numU(secNums(g).length,UNITS['حديث'])}، بصوت ${[...new Set(g.cs.map(c=>c.reciter))].join(' و')}`)],()=>showSecs(g),'go'))}
+function groupRow0(g){if(isSec(g)){const[k,n]=gDone(g);return el('li',{class:'grp'},ring(k,n,62),btn([el('b',{},g.group),el('span',{class:'soft num'},`${numU(secNums(g).length,SU(g.cs[0]))}، بصوت ${[...new Set(g.cs.map(c=>c.reciter))].join(' و')}`)],()=>showSecs(g),'go'))}
   const f=g.cs.find(c=>c.fav),b=btn([el('b',{},g.group),el('span',{class:'soft num'},`عدد القرّاء ${g.cs.length}، `+(f?'المفضل: '+f.reciter:'اضغط واختر القارئ'))],()=>pickReciter(g),'go');
   const[k,n]=doneOf(g.cs);return el('li',{class:'grp'},ring(k,n,62),b,f?btn('ابدأ',()=>openClip(f),'',{'aria-label':'افتح '+f.title}):null)}
 function pickReciter(g){const d=$('dlg');
@@ -732,7 +733,7 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-16';
+const APP_V='2026.12.18-17';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
@@ -1003,7 +1004,7 @@ function showClip(){
   const g=c.sec!=null&&rows().find(r=>r.group===c.group);
   page('clip',c.sec!=null?secLabel(c):c.title,[g?btn(c.group,back(()=>showSecs(g))):btn('المتون',back(()=>showMatns())),homeBtn()],
     c.sec!=null?el('h2',{class:'sect'},c.title):null,
-    el('div',{class:'prog'},ring(k,n,128),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظت '+(c.sec!=null?(c.secWord==='الحديث'?'الحديث':'هذا القسم'):'المتن')+' كله':`حفظت ${k} من ${n}`),el('p',{class:'soft'},'اضغط رقم '+U(c).the+' لما تحفظه، ويتعلم في كل القرّاء.'),btn(k===n?'شيل علامة الحفظ عن الكل':'✓ حفظته كله',()=>{const v=k!==n;c.parts.forEach((p,i)=>{if(!!p.done!==v)setDone(c,i,v)});showClip()},'allb'+(k===n?'':' go2'),{style:'margin-top:8px'}))),
+    el('div',{class:'prog'},ring(k,n,128),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظت '+(c.sec!=null?(c.secWord||'القسم'):'المتن')+' كله':`حفظت ${k} من ${n}`),el('p',{class:'soft'},'اضغط رقم '+U(c).the+' لما تحفظه، ويتعلم في كل القرّاء.'),btn(k===n?'شيل علامة الحفظ عن الكل':'✓ حفظته كله',()=>{const v=k!==n;c.parts.forEach((p,i)=>{if(!!p.done!==v)setDone(c,i,v)});showClip()},'allb'+(k===n?'':' go2'),{style:'margin-top:8px'}))),
     btn('ابدأ جلسة حفظ',()=>showSetup(0,Math.min(4,c.parts.length-1)),'main'),
     c.sec!=null?btn('احفظ '+(c.secWord||'القسم')+' كله',()=>showSetup(0,c.parts.length-1),'',{style:'width:100%;margin-top:10px'}):null,
     el('h2',{},U(c).thepl+': '+c.parts.length),
@@ -1169,7 +1170,7 @@ function tick(t){
   const p=ses.plan,s=p.st[idx],d=ses.done;
   const pl=document.querySelector('.play');if(pl){pl.classList.toggle('rec',s.k==='r'&&!d);pl.classList.toggle('on',!au.paused&&!d)}
   const rv=ses.review;
-  {const pl=document.querySelector('.play');if(pl)pl.classList.toggle('quiz',!!(rv&&!d&&(s.ph==='cue'||s.ph==='say')))}
+  {const pl=document.querySelector('.play'),q=rv&&(s.ph==='cue'||s.ph==='say');if(pl)pl.classList.toggle('quiz',!!(!d&&q));const hm=$('hidmsg');if(hm)hm.textContent='النص مخفي، ردّد من حفظك'}
   $('kind').textContent=d?'أحسنت'+ya():rv?{cue:'اسمع البداية',say:'كمّل'+ya(),check:'تأكد',grade:'عرفته؟'}[s.ph]:s.k==='l'?'اسمع':'دورك'+ya();$('kind').className=(s.k==='r'||s.k==='q')&&!d?'r':'';
   {const g=$('grade');if(g)g.hidden=!(rv&&ses.wait!=null)}
   if(rv&&d){const ok=rv.acc.ok,bad=rv.acc.bad;$('what').textContent=`راجعت ${ok+bad}`;$('round').textContent=`عرفت ${ok}`+(bad?`، وغلطت في ${bad} وبترجع لك بكرة`:'');}
