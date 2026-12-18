@@ -27,6 +27,7 @@
 :root[data-pal=turq]{--n1:#04171a;--n2:#0b2a2d;--n3:#1d4b4f;--nl:#9ee6df;--d1:#0b3b40;--d2:#0f5d63;--d3:#178089;--deep:#0b3b40;--key:#0f5258;--wave:#7fe0d8;--wave2:#ffe08a;--coral:#ffb86b;--coral2:#ffcb8f;--oncoral:#3a1d00;--r1:#5a3412;--r2:#8a531e;--link:#0f5d63;--pale:#dff4f2;--line:#b6e1dd;--glow:255 184 107}
 :root[data-pal=saff]{--n1:#1c0f04;--n2:#2f1a09;--n3:#523116;--nl:#f6c98a;--d1:#5a2e08;--d2:#7f4410;--d3:#a6601c;--deep:#5a2e08;--key:#774010;--wave:#ffd08a;--wave2:#a7e0f0;--coral:#3aa6c4;--coral2:#63bfd8;--oncoral:#ffffff;--r1:#0f4a5c;--r2:#1d6f87;--link:#7f4410;--pale:#fbefdf;--line:#ecd3b0;--glow:58 166 196}
 :root[data-pal=oud]{--n1:#110b08;--n2:#1e1510;--n3:#3a2a20;--nl:#e6c9ad;--d1:#2a1d17;--d2:#3e2b22;--d3:#5a3f31;--deep:#2a1d17;--key:#3a2920;--wave:#d9b99b;--wave2:#f2d6a2;--coral:#c9a227;--coral2:#dcbb4f;--oncoral:#231a00;--r1:#3b4a2a;--r2:#56693c;--link:#3e2b22;--pale:#f2ebe4;--line:#dccbbd;--glow:201 162 39}
+:root[data-pal=gen]{--pale:var(--gpale);--line:var(--gline);--link:var(--glink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]),:root[data-pal]:not([data-theme=light]){--bg:var(--n1);--ink:#eef4f4;--soft:#b3c3c6;--pale:var(--n2);--line:var(--n3);--link:var(--nl)}}:root[data-theme=dark]{--bg:var(--n1);--ink:#eef4f4;--soft:#b3c3c6;--pale:var(--n2);--line:var(--n3);--link:var(--nl)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -300,7 +301,8 @@ dialog::backdrop{background:rgb(0 20 26/.6)}dialog h2{margin-top:0}
 .fold svg{width:30px;height:30px;display:block;fill:var(--coral)}.fold{flex:none;padding-inline:4px}.star{background:none;font-size:28px;width:48px;padding:0;color:var(--coral)}
 .list li.soon{opacity:.6;padding:14px 12px}.list li.soon b{display:block}
 .sect{margin:0 0 12px;font-size:22px;line-height:1.6}
-.secs .n{flex:none}
+.secs .n{flex:none;display:grid;place-items:center;box-sizing:border-box;line-height:1}.secs li{display:flex;align-items:center;gap:10px}
+.allb{width:100%;font-weight:700}.allb.on{background:var(--coral)!important;color:var(--oncoral)!important}.prog .allb.go2{background:var(--ok)!important;color:#fff!important;border:0}
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.pal{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:2px solid transparent}.pal i{width:54px;height:54px;border-radius:50%;display:block}.pal.on{border-color:var(--coral)}
 .cnt-row{display:flex;gap:8px;align-items:center;justify-content:flex-end}.cnt-row .numin{width:88px;text-align:center;font-size:20px;font-weight:700}.inf{font-size:26px;width:56px;padding:0}.inf.on{background:var(--coral);color:var(--oncoral)}
 .bad{background:#b3261e;color:#fff}
@@ -519,10 +521,9 @@ function makePlan(parts,nums,o){
   const add=(it,n)=>{const h=it.reduce((a,i)=>a+len(parts[i]),0),inf=!n;if(inf)n=1;
     for(let r=1;r<=n;r++){
       st.push({k:'l',it,r,n,inf,s:t,e:t+=h});
-      if(o.gap&&(r<n||n===1)){const g=h*o.gap+(o.chime?2*CH:0);st.push({k:'r',it,r,n,inf,s:t,e:t+=g})}
+      if(o.gap){const g=h*o.gap+(o.chime?2*CH:0);st.push({k:'r',it,r,n,inf,s:t,e:t+=g})}
     }};
   parts.forEach((_,i)=>{add([i],o.rep);const f=o.link===0?0:Math.max(0,i-o.link+1);if(f<i)add(Array.from({length:i-f+1},(_,k)=>f+k),o.lrep)});
-  if(st.at(-1)?.k==='r'&&!st.at(-1).inf)st.pop();
   return{parts,nums,o,st,dur:st.at(-1)?.e||0};
 }
 /* وحدة التقسيم: الأبيات للمنظومات، والأجزاء للمتون النثرية */
@@ -731,7 +732,7 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   if(view==='prog')showProg();else showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 
 /* التحديث: الملف الصغير version.json يقول وش آخر نسخة */
-const APP_V='2026.12.18-14';
+const APP_V='2026.12.18-16';
 let swReg=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 async function checkUpdate(loud){let v=null;
@@ -871,13 +872,14 @@ function shareFlow(){const d=$('dlg');d.onclose=null;
   home();d.showModal()}
 /* الألوان */
 /* ألوان مولّدة: أسود مع لون، أو أي لون من العجلة */
-const GVARS=['d1','d2','d3','deep','key','wave','wave2','coral','coral2','oncoral','r1','r2','link','pale','line','glow','n1','n2','n3','nl'];
+const GVARS=['d1','d2','d3','deep','key','wave','wave2','coral','coral2','oncoral','r1','r2','glow','n1','n2','n3','nl','gpale','gline','glink'];
 function hslRgb(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0),f(8),f(4)].map(x=>Math.round(x*255))}
 const hx=(h,s,l)=>'#'+hslRgb(((h%360)+360)%360,s,l).map(x=>x.toString(16).padStart(2,'0')).join('');
 function genPal(h,base){h=((+h%360)+360)%360;const black=base!=='tint',acc=hslRgb(h,80,black?57:62),lum=(acc[0]*.299+acc[1]*.587+acc[2]*.114)/255;
   const v=black?{d1:'#0d0e10',d2:'#1d2024',d3:'#363b41',key:'#2a2e33',r1:hx(h,40,16),r2:hx(h,45,28),pale:hx(h,14,95),line:hx(h,10,85),n1:'#0a0b0c',n2:'#16181b',n3:'#2c3035'}
     :{d1:hx(h,50,13),d2:hx(h,48,21),d3:hx(h,42,31),key:hx(h,45,24),r1:hx(h+30,45,18),r2:hx(h+30,50,30),pale:hx(h,40,95),line:hx(h,30,85),n1:hx(h,35,6),n2:hx(h,30,11),n3:hx(h,25,20)};
-  return{...v,deep:v.d1,link:black?'#1d2024':v.d2,wave:hx(h,50,72),wave2:hx(h+25,65,84),coral:'rgb('+acc.join(',')+')',coral2:hx(h,80,black?67:72),oncoral:lum>.6?'#141414':'#ffffff',glow:acc.join(' '),nl:hx(h,60,80)}}
+  const{pale,line,...rest}=v;
+  return{...rest,deep:v.d1,gpale:pale,gline:line,glink:black?'#1d2024':v.d2,wave:hx(h,50,72),wave2:hx(h+25,65,84),coral:'rgb('+acc.join(',')+')',coral2:hx(h,80,black?67:72),oncoral:lum>.6?'#141414':'#ffffff',glow:acc.join(' '),nl:hx(h,60,80)}}
 const GENS=[['gen:0:black','أحمر وأسود'],['gen:212:black','أزرق وأسود'],['gen:145:black','أخضر وأسود'],['gen:43:black','ذهبي وأسود'],['gen:275:black','بنفسجي وأسود'],['gen:330:black','وردي وأسود']];
 const PALS=[['mono','أبيض وأسود','#0d0e10','#f4f5f6'],['','بترولي','#0b4452','#ff7a59'],['olive','زيتوني','#45581f','#e9c46a'],['ruby','عنابي','#6b1830','#f6c28b'],['sea','بحري','#134074','#4fd1c5'],['sand','رملي','#8f5e2f','#2a8f8a'],['lav','خزامى','#46307a','#f7a8c8'],['rose','جوري','#84284a','#ff9e80'],['lapis','لازوردي','#1a2c5e','#e8b84a'],['turq','فيروزي','#0f5d63','#ffb86b'],['saff','زعفراني','#7f4410','#3aa6c4'],['oud','عودي','#3e2b22','#c9a227']];
 function setPal(p){const r=document.documentElement;p=p||'';
@@ -1001,8 +1003,9 @@ function showClip(){
   const g=c.sec!=null&&rows().find(r=>r.group===c.group);
   page('clip',c.sec!=null?secLabel(c):c.title,[g?btn(c.group,back(()=>showSecs(g))):btn('المتون',back(()=>showMatns())),homeBtn()],
     c.sec!=null?el('h2',{class:'sect'},c.title):null,
-    el('div',{class:'prog'},ring(k,n,128),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظت '+(c.sec!=null?(c.secWord==='الحديث'?'الحديث':'هذا القسم'):'المتن')+' كله':`حفظت ${k} من ${n}`),el('p',{class:'soft'},'اضغط رقم '+U(c).the+' لما تحفظه، ويتعلم في كل القرّاء.'))),
+    el('div',{class:'prog'},ring(k,n,128),el('div',{},el('b',{},k===n&&n?'ما شاء الله'+ya()+'، حفظت '+(c.sec!=null?(c.secWord==='الحديث'?'الحديث':'هذا القسم'):'المتن')+' كله':`حفظت ${k} من ${n}`),el('p',{class:'soft'},'اضغط رقم '+U(c).the+' لما تحفظه، ويتعلم في كل القرّاء.'),btn(k===n?'شيل علامة الحفظ عن الكل':'✓ حفظته كله',()=>{const v=k!==n;c.parts.forEach((p,i)=>{if(!!p.done!==v)setDone(c,i,v)});showClip()},'allb'+(k===n?'':' go2'),{style:'margin-top:8px'}))),
     btn('ابدأ جلسة حفظ',()=>showSetup(0,Math.min(4,c.parts.length-1)),'main'),
+    c.sec!=null?btn('احفظ '+(c.secWord||'القسم')+' كله',()=>showSetup(0,c.parts.length-1),'',{style:'width:100%;margin-top:10px'}):null,
     el('h2',{},U(c).thepl+': '+c.parts.length),
     el('ul',{class:'list'},c.parts.map((p,i)=>el('li',{},btn(p.done?'✓':String(i+1),()=>{setDone(c,i,!p.done);showClip()},'n num'+(p.done?' dn':''),{'aria-pressed':!!p.done,'aria-label':(p.done?'شيل علامة الحفظ عن '+U(c).the+' ':'حفظت '+U(c).the+' ')+(i+1)}),
       btn([el('b',{},p.text?p.text.split('\n')[0]:U(c).the+' '+(i+1)),el('span',{class:'soft num'},`طوله ${fmt(len(p)+.5)}، سمعته ${p.heard}`+(p.note||p.sh?'، له شرح':'')),p.q&&el('span',{class:'q',style:'font-size:15px;display:block'},'تأكد من قصه')],()=>showPart(i),'go'),
@@ -1029,7 +1032,8 @@ function showSetup(a,b){
   const draw=()=>{box.replaceChildren(...[
     el('h2',{},'وش تحفظ؟'),
     c.parts.some(p=>p.hard)&&check('hard',u.thepl+' الصعبة فقط',hard,v=>{hard=v;draw()}),
-    !hard&&field('from','من',pickOne(ops,a,v=>{a=+v;upd()})),!hard&&field('to','إلى',pickOne(ops,b,v=>{b=+v;upd()})),
+    !hard&&field('from','من',pickOne(ops,a,v=>{a=+v;draw()})),!hard&&field('to','إلى',pickOne(ops,b,v=>{b=+v;draw()})),
+    !hard&&(()=>{const all=Math.min(a,b)===0&&Math.max(a,b)===c.parts.length-1;return btn((all?'✓ ':'')+(c.sec!=null?(c.secWord||'القسم')+' كله':'كل '+(c.unit==='بيت'?'الأبيات':'الأجزاء')),()=>{a=0;b=c.parts.length-1;draw()},'allb'+(all?' on':''),{'aria-pressed':all})})(),
     el('h2',{},'التكرار'),
     el('div',{class:'field'},el('label',{for:'rep'},'كرر '+u.each),count('rep',o.rep,v=>{o.rep=v;save(c);draw()},'كرر '+u.each)),
     !o.rep&&el('p',{class:'soft'},'يتكرر '+u.the+' لين تطفي ∞ أو تضغط «التالي».'),
