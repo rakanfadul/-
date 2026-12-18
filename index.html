@@ -103,6 +103,7 @@ dialog::backdrop{background:rgb(0 20 26/.6)}dialog h2{margin-top:0}
 <div id="app"><section class="top"><div class="in"><h1>السمع الميسر</h1></div></section><section class="body"><div class="in"><p class="soft">أفتح مقاطعك...</p></div></section></div>
 <div id="mini" hidden><div class="in"><button class="go" id="mopen"></button><button id="mpp">أوقف</button><button id="mend">إنهاء</button></div></div>
 <dialog id="dlg"></dialog>
+<input type="file" id="imp" accept=".json,application/json" hidden>
 <input type="file" id="file" accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.wav,.aac,.mp4,.mov" hidden>
 <audio id="au" preload="auto" playsinline></audio>
 <audio id="pv" preload="auto" playsinline></audio>
@@ -416,6 +417,19 @@ const pick=()=>$('file').click();
 /* تسجيلات معروفة: تقسيمها وشرحها جاهز، والصوت يضيفه المستخدم من جهازه */
 const PRESETS=['preset-suwaid.json','preset-ghamdi.json'];let PR=null;
 const presets=async()=>PR||(PR=(await Promise.all(PRESETS.map(f=>fetch(f).then(r=>r.json()).catch(()=>null)))).filter(Boolean));
+/* التسجيلات الموجودة في الموقع تُضاف لحالها أول مرة */
+async function addReady(){for(const r of await presets()){try{
+  if(!r.file)continue;const flag='ready-'+r.id;let done=false;try{done=localStorage.getItem(flag)}catch(e){}
+  if(done||lib.some(c=>c.preset===r.id))continue;
+  setBusy('أجهز «'+r.title+'»...');
+  const buf=await(await fetch(r.file)).arrayBuffer(),a=await new Promise((ok,no)=>{const p=new OfflineAudioContext(1,1,R).decodeAudioData(buf,ok,no);if(p)p.then(ok,no)});
+  const n=a.length,cs=Array.from({length:a.numberOfChannels},(_,i)=>a.getChannelData(i)),pcm=new Int16Array(n),w=R/ER,env=new Float32Array(Math.floor(n/w));let s=0;
+  for(let k=0;k<n;k++){let v=0;for(const c of cs)v+=c[k];v/=cs.length;pcm[k]=Math.max(-1,Math.min(1,v))*32767;s+=v*v;if(k%w===w-1){env[(k/w)|0]=Math.sqrt(s/w);s=0}}
+  const c={id:uid(),preset:r.id,title:r.title,kind:r.kind,dur:n/R,env,parts:r.parts.map(p=>({id:uid(),s:p.s,e:p.e,text:p.text,note:'',hard:false,heard:0,sh:p.sh,w:p.w})),sharh:r.sharh,group:r.group,reciter:r.reciter,o:{...DEF,...KINDS[r.kind][2]},vs:{n:r.parts.length,list:r.parts.map(p=>p.text),fix:{}},added:Date.now()};
+  try{if(!db)throw 0;await tx('pcm','readwrite',t=>t.objectStore('pcm').put(pcm.buffer,c.id));await tx('clips','readwrite',t=>t.objectStore('clips').put(c))}catch(x){mem[c.id]=new Blob([pcm])}
+  try{localStorage.setItem(flag,'1')}catch(e){}
+  lib.push(c);
+}catch(x){}}setBusy('')}
 const setBusy=t=>{busy=t;if(view==='lib')showLib()};
 
 /* ---------- الشاشات ---------- */
@@ -441,14 +455,32 @@ function pickReciter(g){const d=$('dlg');
         return el('li',{},btn([el('b',{},c.reciter||c.title),el('span',{class:'soft num'},`${fmt(c.dur)}، عدد الأبيات ${c.parts.length}`+(c.fav?'، المفضل':''))],()=>{d.close();openClip(c)},'go'),s,btn('حذف',()=>{d.close();del(c)},'',{'aria-label':'حذف '+c.title}))})),
       btn('إغلاق',()=>d.close(),'',{style:'width:100%;margin-top:10px'}))};
   d.onclose=()=>{d.onclose=null;if(view==='lib')showLib()};draw();d.showModal()}
+/* نقل التقدم بين الأجهزة بملف */
+function sendProgress(){
+  const data={app:'sama',v:1,at:Date.now(),clips:lib.map(c=>({preset:c.preset||null,title:c.title,dur:c.dur,n:c.parts.length,fav:!!c.fav,o:c.o,parts:c.parts.map(p=>({heard:p.heard,hard:p.hard,note:p.note,text:p.text}))}))};
+  const d=new Date(),name='taqaddum-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json',f=new File([JSON.stringify(data)],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'تقدمي في السمع الميسر'}).catch(()=>{});
+  else{const u=URL.createObjectURL(f),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+}
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let data;
+  try{data=JSON.parse(await f.text());if(data.app!=='sama'||!Array.isArray(data.clips))throw 0}catch(x){return notice('هذا الملف مو ملف تقدم من السمع الميسر.')}
+  let ok=0;const miss=[];
+  for(const x of data.clips){const c=lib.find(c=>(x.preset&&c.preset===x.preset)||(Math.abs(c.dur-x.dur)<.6&&c.parts.length===x.n));
+    if(!c||c.parts.length!==x.n){miss.push(x.title);continue}
+    c.parts.forEach((p,i)=>{const y=x.parts[i];p.heard=Math.max(p.heard||0,y.heard||0);p.hard=!!(p.hard||y.hard);if(y.note&&!p.note)p.note=y.note;if(y.text&&!p.text)p.text=y.text});
+    if(x.o)c.o={...c.o,...x.o};if(x.fav){lib.forEach(o=>{if(o.group&&o.group===c.group&&o.fav&&o!==c){o.fav=false;save(o)}});c.fav=true}
+    await save(c);ok++}
+  showLib();notice(`نقلت تقدم ${ok} من ${data.clips.length} مقاطع.`+(miss.length?` ما لقيت هنا: ${miss.join('، ')}. أضف تسجيلها أول، ثم استلم الملف مرة ثانية.`:''))};
 function showLib(){
   clip=null;
   if(!lib.length&&!busy)return page('lib','السمع الميسر',null,el('div',{class:'empty'},
     el('div',{class:'bars','aria-hidden':'true'},[38,70,104,146,92,58,30].map(h=>el('i',{style:`height:${h}px`}))),
-    el('h2',{},'أضف أول مقطع'),el('p',{class:'soft'},'اختر ملف صوت أو فيديو من جهازك، ونقسمه لك عند السكتات.'),el('p',{class:'soft'},'عندك الجزرية بصوت أيمن سويد أو سعد الغامدي؟ أضفها، وتتقسم بيت بيت مع الشرح لحالها.'),btn('أضف مقطع',pick,'main'),
+    el('h2',{},'أضف أول مقطع'),el('p',{class:'soft'},'اختر ملف صوت أو فيديو من جهازك، ونقسمه لك عند السكتات.'),btn('أضف مقطع',pick,'main'),
     el('p',{class:'soft',style:'margin-top:14px'},'المقاطع تنحفظ في هذا المتصفح فقط. خلّ الملف الأصلي عندك.')));
   page('lib','السمع الميسر',btn('أضف مقطع',pick,'',{disabled:!!busy}),busy?el('p',{role:'status'},busy):null,
     el('ul',{class:'list'},rows().map(r=>r.group?groupRow(r):el('li',{},btn([el('b',{},r.c.title),el('span',{class:'soft num'},`${KINDS[r.c.kind][0]}، ${fmt(r.c.dur)}، عدد الأجزاء ${r.c.parts.length}`)],()=>openClip(r.c),'go'),btn('حذف',()=>del(r.c),'',{'aria-label':'حذف '+r.c.title})))),
+    el('p',{class:'soft'},'الجزرية للإمام ابن الجزري، بصوت الشيخ أيمن سويد والشيخ سعد الغامدي. الشرح من «اللآلئ الذهبية في شرح المقدمة الجزرية» لمحمد رفيق الشوبكي.'),
+    el('h2',{},'جهاز ثاني'),el('p',{class:'soft'},'انقل عداداتك وعلامات الصعب والمفضلة والملاحظات بملف صغير. الصوت ما ينتقل، فأضف التسجيل في الجهاز الثاني أول.'),el('div',{class:'row'},btn('أرسل تقدمي',sendProgress),btn('استلم تقدم',()=>$('imp').click())),
     el('p',{class:'soft'},db?'المقاطع محفوظة في هذا المتصفح فقط. خلّ الملف الأصلي عندك.':'المتصفح ما يسمح بالحفظ الحين، فالمقاطع تروح إذا سكّرت الصفحة.'));
 }
 async function del(c){
@@ -663,6 +695,7 @@ function showEdit(ask0){
 (async()=>{
   try{db=await openDB();lib=(await tx('clips','readonly',t=>t.objectStore('clips').getAll())||[]).sort((a,b)=>b.added-a.added);navigator.storage?.persist?.().catch(()=>{})}catch(e){db=null}
   showLib();
+  await addReady();
 })();
 }
 </script>
